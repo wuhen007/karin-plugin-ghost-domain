@@ -6,4 +6,6 @@ data/
 .DS_Store
 
 # 生成的章节内容包（由 content/canon 重建：npm run content:build）
-content/packs/
+# seven_school 是手写基线，需要入库
+content/packs/*
+!content/packs/seven_school/
