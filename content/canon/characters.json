@@ -1,0 +1,1583 @@
+[
+  {
+    "id": "zhang_wei",
+    "name": "张伟",
+    "description": "杨间发小，嘴贱、怂、讲义气；本书的普通人视角锚点。",
+    "domain": "mall_headswap",
+    "location": "mall_atrium",
+    "text": "张伟缩在模特堆后面：“别过来！这些模特……刚才有一个转头了。”",
+    "choices": [
+      [
+        "zw_follow",
+        "让他跟着你",
+        "张伟咽了口唾沫，跟在你身后半步的位置。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "zhang_wei_following",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "zw_hide",
+        "让他躲进仓库",
+        "张伟点头，钻进了最近的仓库，把门留了一条缝。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "zhang_wei_hidden",
+            "value": true
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "yan_li",
+    "name": "严力",
+    "description": "驭鬼者，代号鬼血；血能压制任何一只鬼。",
+    "domain": "mall_headswap",
+    "location": "mall_backroom",
+    "text": "严力甩了甩手上的血：“我的血能压它一次，只有一次。你负责找真身。”",
+    "choices": [
+      [
+        "yl_accept",
+        "接下压制时机",
+        "严力把手按在你肩上，血渗进你的袖口。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "yan_li_support",
+            "value": true
+          },
+          {
+            "type": "item_add",
+            "item_ref": "holy_water",
+            "quantity": 1
+          }
+        ]
+      ],
+      [
+        "yl_ask",
+        "追问换头鬼的破绽",
+        "严力说：它只有一个真身，混在假模特里；一群人背对它躺下，它就会失去目标。",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "alone_target"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "wang_xiaoming",
+    "name": "王小明",
+    "description": "总部研究员，习惯用数据和实验解释鬼；也是鬼差事件的始作俑者。",
+    "domain": "huanggang_village",
+    "location": "village_gate",
+    "text": "王小明推了推眼镜：“病鬼不主动杀人。它在维持平衡——一旦它被关起来，另一只就会失控。”",
+    "choices": [
+      [
+        "wxm_data",
+        "索要病鬼的观察数据",
+        "他递给你一张纸，上面是咳嗽间隔与感染半径的对应表。",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "sick_infection"
+          },
+          {
+            "type": "san_change",
+            "amount": -3
+          }
+        ]
+      ],
+      [
+        "wxm_warn",
+        "警告他鬼棺实验的风险",
+        "王小明沉默了两秒：“我知道。但总得有人试。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "coffin_warned",
+            "value": true
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "zhou_zheng",
+    "name": "周正",
+    "description": "大昌市负责人，七中事件的亲历者；死后体内的鬼婴逃出。",
+    "domain": "huanggang_village",
+    "location": "village_road",
+    "text": "周正的脸色灰得不像活人：“我压不住它了。你们要是看见一个婴儿……别睁眼。”",
+    "choices": [
+      [
+        "zz_promise",
+        "答应替他收尾",
+        "周正把配枪和一份档案交给你。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "red_paper",
+            "quantity": 1
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "zhou_zheng_entrusted",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "zz_ask",
+        "问鬼婴的四个阶段",
+        "他只说了三句：看见、碰到、听见。第四句没说完，人已经倒下。",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "hungry_phases"
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "liu_xiaoyu",
+    "name": "刘小雨",
+    "description": "总部接线员，杨间的专属联络员；认真、心软、爱操心。",
+    "domain": "hungry_ghost_city",
+    "location": "city_blockade",
+    "text": "耳机里传来她的声音：“封锁线内还有活人信号……我只能给你十分钟。”",
+    "choices": [
+      [
+        "lxy_route",
+        "要一条安全路线",
+        "她念出一串街道名，末尾补了一句“别走广场”。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "safe_route",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 5
+          }
+        ]
+      ],
+      [
+        "lxy_request",
+        "请总部追加补给",
+        "沉默几秒后，她说：“我尽量。你别死。”",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "holy_water",
+            "quantity": 2
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "feng_quan",
+    "name": "冯全",
+    "description": "大昌市负责人，代号鬼雾；雾之鬼域可隔绝灵异。",
+    "domain": "hungry_ghost_city",
+    "location": "city_hospital",
+    "text": "冯全站在雾里，只有声音是清楚的：“我的雾能挡住它三分钟。三分钟之后，靠你。”",
+    "choices": [
+      [
+        "fq_fog",
+        "请他展开鬼雾",
+        "雾漫过街道，婴儿的哭声被隔在雾外。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "fog_cover",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 10
+          }
+        ]
+      ],
+      [
+        "fq_truth",
+        "问饿死鬼的第四阶段",
+        "冯全摇头：“王小明说缺少材料，没法确定。别去赌。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "hungry_phases"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "yang_jian",
+    "name": "杨间",
+    "description": "鬼眼刑警，后来的十二队长之一；极度务实，先谈价码再谈理想。",
+    "domain": "ghost_bus",
+    "location": "bus_cabin",
+    "text": "杨间坐在最后一排，眼皮都没抬：“规矩很简单：别坐多出来的座位，熄火就下车。”",
+    "choices": [
+      [
+        "yj_rules",
+        "问清下车时机",
+        "他伸出两根手指：“熄火。只有熄火。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "board_and_off"
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "bus_rule_known",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "yj_deal",
+        "和他谈条件",
+        "杨间笑了一下：“活下来再说价。”",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "ghost_candle",
+            "quantity": 1
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tong_qian",
+    "name": "童倩",
+    "description": "代号鬼脸；哭笑达到界限即可杀人，第三层鬼域仍挡不住。",
+    "domain": "kaisa_hotel",
+    "location": "hotel_lobby",
+    "text": "童倩戴着口罩，声音闷闷的：“别让我笑，也别让我哭。你自己也别出声。”",
+    "choices": [
+      [
+        "tq_warn",
+        "请她控制情绪",
+        "她点头，把口罩又按紧了一些。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "tong_qian_calm",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "tq_rule",
+        "问鬼脸的破解方式",
+        "“层数。一层挡不住就两层，两层不够就三层。总有挡得住的时候。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "cry_laugh"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "wei_jing",
+    "name": "卫景",
+    "description": "国际驭鬼者；被鬼棺入侵后，鬼占据上风，成为 S 级鬼差。",
+    "domain": "training_base",
+    "location": "base_underground",
+    "text": "卫景站在棺边，动作有一瞬间的僵硬：“……走。现在的我，不一定是‘我’。”",
+    "choices": [
+      [
+        "wj_leave",
+        "立刻撤离",
+        "你没有回头。身后的棺盖合上了。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "weijing_warned",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ]
+      ],
+      [
+        "wj_ask",
+        "追问鬼差的判定条件",
+        "他艰难地吐出几个字：“少于……三只。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "less_than_three"
+          },
+          {
+            "type": "san_change",
+            "amount": -8
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "li_yang",
+    "name": "李阳",
+    "description": "总部驭鬼者，杨间的副手，长于配合、堵门、防守。",
+    "domain": "art_gallery",
+    "location": "gallery_entrance",
+    "text": "李阳把展厅的门一扇扇关上：“我把出口守住。你只有一次机会，别回忆那幅画。”",
+    "choices": [
+      [
+        "ly_guard",
+        "让他守出口",
+        "李阳背靠门站定，手里握着一卷胶带。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "exit_guarded",
+            "value": true
+          },
+          {
+            "type": "item_add",
+            "item_ref": "gold_box",
+            "quantity": 1
+          }
+        ]
+      ],
+      [
+        "ly_painting",
+        "问画的来历",
+        "“国外的艺术馆。看过画的人，只要回忆一次，就会被拉进去。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "recall_painting"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "sun_rui",
+    "name": "孙瑞",
+    "description": "大汉市负责人，代号病鬼；继承了病鬼的能力。",
+    "domain": "post_office",
+    "location": "post_lobby",
+    "text": "孙瑞把一叠信推过来：“按地址送。别拆，别撕，别在六点之后还在走廊里。”",
+    "choices": [
+      [
+        "sr_letters",
+        "收下信件",
+        "信封上没有邮戳，收件人一栏是你的名字。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "letter_taken",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ]
+      ],
+      [
+        "sr_rule",
+        "问撕信的后果",
+        "“这次放过你，下次来的东西更难看。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "deliver_letter"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "liu_qingqing",
+    "name": "柳青青",
+    "description": "信使之一；在邮局体系里活得比多数人久。",
+    "domain": "post_office",
+    "location": "post_floor2",
+    "text": "柳青青压低声音：“203 是空的。别进去，也别在门口停。”",
+    "choices": [
+      [
+        "lqq_tip",
+        "记住 203 的禁忌",
+        "你在心里把 203 划掉。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "room203_avoided",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 5
+          }
+        ]
+      ],
+      [
+        "lqq_map",
+        "要一张楼层图",
+        "她撕下半张纸，背面是手绘的楼梯位置。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "yellow_paper",
+            "quantity": 1
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "wang_chaling",
+    "name": "王察灵",
+    "description": "王家这一代的守宅人；身边跟着父母、爷爷、奶奶四只鬼。",
+    "domain": "wang_mansion",
+    "location": "mansion_hall",
+    "text": "王察灵背对着摆钟：“钟响三次之前离开。第三次之后，你走不掉。”",
+    "choices": [
+      [
+        "wcl_photo",
+        "索要全家福",
+        "他犹豫了一下，从怀里掏出一张折过的照片。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "red_paper",
+            "quantity": 1
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "family_photo_taken",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "wcl_clock",
+        "问摆钟的规律",
+        "“只能倒退固定的一段时间。打破钟，或者离开宅子。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "time_rewind"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "shen_lin",
+    "name": "沈林",
+    "description": "大夏市负责人，代号鬼相；可从他人记忆中进入现实。",
+    "domain": "ghost_lake",
+    "location": "lake_shore",
+    "text": "沈林盯着湖面：“湖不是鬼，源头才是。你要找的不是水，是那条河。”",
+    "choices": [
+      [
+        "sl_source",
+        "问湖源的位置",
+        "他指向古镇方向：“逆流而上。别闭眼。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "closed_eyes"
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "lake_source_known",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "sl_memory",
+        "请他清掉一段记忆",
+        "“清掉记忆，就再也找不回来。确定？”",
+        [
+          {
+            "type": "san_change",
+            "amount": 15
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "zhao_hunren",
+    "name": "招魂人",
+    "description": "太平古镇的接引者，能招来过去与未来的人。",
+    "domain": "ghost_lake",
+    "location": "town_street",
+    "text": "招魂人把三炷香插进香炉：“你要见的人，不一定还认得你。”",
+    "choices": [
+      [
+        "zhr_ask",
+        "问民国的失败",
+        "“他们只是把灵异压下去了。压，不等于解决。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "republic_truth",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 10
+          }
+        ]
+      ],
+      [
+        "zhr_incense",
+        "换一炷招魂香",
+        "他用一张鬼钱换走了你的一样东西。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "soul_incense",
+            "quantity": 1
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "zhang_fen",
+    "name": "张芬",
+    "description": "杨间的母亲；普通人的锚点。",
+    "domain": "room_301",
+    "location": "room_living",
+    "text": "母亲坐在沙发上，手里捏着一张旧照片：“这屋子……你小时候不是这样的。”",
+    "choices": [
+      [
+        "zf_photo",
+        "接过照片",
+        "照片上是年轻时的父亲，背后写着一行字。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "father_photo",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 10
+          }
+        ]
+      ],
+      [
+        "zf_leave",
+        "让她先离开",
+        "她摇头：“你先走。我等你。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "mother_safe",
+            "value": true
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "wang_shanshan",
+    "name": "王珊珊",
+    "description": "杨间的高中同学，后来的守庙人；体内留有鬼眼烙印。",
+    "domain": "room_301",
+    "location": "building_stairs",
+    "text": "王珊珊站在楼道口：“这栋楼的灯，是跟着人亮的。你数到三层就别再往上。”",
+    "choices": [
+      [
+        "wss_count",
+        "记下楼层规律",
+        "你数着台阶，第三层之后确实回到了原点。",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "multi_ghost"
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "floor_counted",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "wss_mark",
+        "请她留下鬼眼烙印",
+        "她把掌心贴在你额头上，一阵刺痛。",
+        [
+          {
+            "type": "san_change",
+            "amount": -5
+          },
+          {
+            "type": "item_add",
+            "item_ref": "red_paper",
+            "quantity": 1
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "xiao_yang",
+    "name": "萧阳",
+    "description": "大山市负责人，代号鬼雨；以雨为鬼域，最终因复苏失联。",
+    "domain": "baishui_town",
+    "location": "town_rain",
+    "text": "萧阳站在雨里，皮肤已经开始透明：“雨停之前走。雨不会停。”",
+    "choices": [
+      [
+        "xy_umbrella",
+        "借一把伞",
+        "他递给你一把黑伞，伞骨是凉的。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "black_umbrella",
+            "quantity": 1
+          }
+        ]
+      ],
+      [
+        "xy_rule",
+        "问鬼雨的破绽",
+        "“伞下就是伞下。别让雨落在皮肤上。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "rain_domain"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "bai_jiaoshou",
+    "name": "白教授",
+    "description": "总部智囊，负责档案分析与方案制定。",
+    "domain": "baishui_town",
+    "location": "town_clinic",
+    "text": "白教授翻着病例：“第三只眼不是眼睛，是媒介。你看见它，它就看见你。”",
+    "choices": [
+      [
+        "bj_media",
+        "问媒介怎么断",
+        "“遮住、烧掉、或者换一双眼睛。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "see_truth"
+          }
+        ]
+      ],
+      [
+        "bj_archive",
+        "调阅白水镇档案",
+        "他给你一份民国年间的封锁记录。",
+        [
+          {
+            "type": "san_change",
+            "amount": 5
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "baishui_archive",
+            "value": true
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "qin_lao",
+    "name": "秦老",
+    "description": "天生驭鬼者，娘胎里鬼已死机；总部的镇场底牌。",
+    "domain": "captain_ship",
+    "location": "ship_dock",
+    "text": "秦老坐在码头的石阶上，像个普通老人：“船我见过。上一次，我没上去。”",
+    "choices": [
+      [
+        "ql_ship",
+        "问船的规则",
+        "“船就是鬼域。上了船，就得按船的规矩来。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "ship_domain"
+          }
+        ]
+      ],
+      [
+        "ql_hand",
+        "请他出手一次",
+        "他抬起手，又放下：“我出手，就回不来了。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "qin_lao_ready",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 10
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cao_yanhua",
+    "name": "曹延华",
+    "description": "总部副部长，后任部长；全局决策者。",
+    "domain": "captain_ship",
+    "location": "ship_cabin",
+    "text": "曹延华的声音从卫星电话里传来：“船上的东西不能靠岸。你需要什么，报给我。”",
+    "choices": [
+      [
+        "cyh_supply",
+        "申请补给",
+        "两小时后，一只防水箱被吊上甲板。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "gold_box",
+            "quantity": 1
+          },
+          {
+            "type": "item_add",
+            "item_ref": "holy_water",
+            "quantity": 1
+          }
+        ]
+      ],
+      [
+        "cyh_order",
+        "要求总部封锁海域",
+        "“已经在做了。你只有这一次机会。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "sea_blocked",
+            "value": true
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "jiang_yan",
+    "name": "江艳",
+    "description": "杨间的代理人，负责黄金收购与产业运作；泼辣、直白。",
+    "domain": "finale",
+    "location": "final_statue",
+    "text": "江艳站在雕像下，仰着头：“你确定要进去？进去了，就未必还是你。”",
+    "choices": [
+      [
+        "jy_gold",
+        "取走黄金储备",
+        "她把一只沉甸甸的箱子推给你。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "gold_box",
+            "quantity": 2
+          }
+        ]
+      ],
+      [
+        "jy_promise",
+        "答应她会回来",
+        "江艳笑了一下，眼睛是红的：“行，我等你。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "promised_return",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 10
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "gu_tong",
+    "name": "鬼童",
+    "description": "杨间以自身喂养的第四种存在，六十年后以杨戬之名归来。",
+    "domain": "finale",
+    "location": "final_gate",
+    "text": "孩子抬起头，眼睛很干净：“你叫什么名字？”",
+    "choices": [
+      [
+        "gt_name",
+        "报出真名",
+        "孩子重复了一遍你的名字，像在记住一件很重要的东西。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "name_given",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": -10
+          }
+        ]
+      ],
+      [
+        "gt_ask",
+        "问它想不想活",
+        "“想。但得有人先把自己交出去。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "name_awaken"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "fang_shiming",
+    "name": "方世明",
+    "description": "朋友圈核心成员，财阀代理人；擅长用资源换命。",
+    "domain": "faction_circle",
+    "location": "circle_floor",
+    "text": "方世明端着酒杯：“开个价。你这样的人，不该替总部白干。”",
+    "choices": [
+      [
+        "fsm_deal",
+        "假意接受",
+        "他递来一张卡，你收下了。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "circle_deal",
+            "value": true
+          },
+          {
+            "type": "item_add",
+            "item_ref": "gold_box",
+            "quantity": 1
+          }
+        ]
+      ],
+      [
+        "fsm_refuse",
+        "当场拒绝",
+        "酒杯裂了一道缝，他的笑没变。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "circle_enemy",
+            "value": true
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "jiang_shangbai",
+    "name": "姜尚白",
+    "description": "朋友圈扶持的队长，代号鬼踩人。",
+    "domain": "faction_circle",
+    "location": "circle_room",
+    "text": "姜尚白靠在墙边：“踩过的地方，别踩第二次。”",
+    "choices": [
+      [
+        "jsb_rule",
+        "问鬼踩人的范围",
+        "“脚够得着的地方。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "stomp_range"
+          }
+        ]
+      ],
+      [
+        "jsb_test",
+        "试探他的底线",
+        "他抬脚，地板陷下去一块。",
+        [
+          {
+            "type": "san_change",
+            "amount": -10
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "ye_zhen",
+    "name": "叶真",
+    "description": "灵异论坛会长，代号替死鬼；后期成为抓鬼人。",
+    "domain": "faction_forum",
+    "location": "forum_desk",
+    "text": "叶真把排行榜转过来给你看：“第一名的照片是空的。你猜为什么？”",
+    "choices": [
+      [
+        "yz_rule",
+        "问替死的次数",
+        "“有限。用完就没了，跟你们一样。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "substitute_death"
+          }
+        ]
+      ],
+      [
+        "yz_join",
+        "接受论坛的代号评定",
+        "他提笔在榜上写下你的代号。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "forum_ranked",
+            "value": true
+          },
+          {
+            "type": "resource_reward",
+            "resource": "soul_shards",
+            "amount": 2
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "zhang_sun",
+    "name": "张隼",
+    "description": "潜入国王组织的卧底；情报比命重要。",
+    "domain": "faction_king",
+    "location": "king_hold",
+    "text": "张隼压低声音：“方舟计划不是救人，是筛人。名单上没有你。”",
+    "choices": [
+      [
+        "zs_list",
+        "要一份名单",
+        "他塞给你一张折成小块的纸。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "ark_list",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ]
+      ],
+      [
+        "zs_plan",
+        "问方舟的终点",
+        "“海上。一艘不会靠岸的船。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "ship_domain"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "zhang_bohua",
+    "name": "张伯华",
+    "description": "民国药铺老人；那一代驭鬼者的幸存者。",
+    "domain": "faction_republic",
+    "location": "temple_hall",
+    "text": "老人正在碾药，头也不抬：“你们这一代，比我们当年强。也比我们急。”",
+    "choices": [
+      [
+        "zbh_past",
+        "问民国那场失败",
+        "“压下去，不等于解决。我们只是把债推给了后人。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "republic_lesson",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 10
+          }
+        ]
+      ],
+      [
+        "zbh_medicine",
+        "讨一副药",
+        "他包了一小包粉末：“压复苏用的，别多吃。”",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "yellow_paper",
+            "quantity": 1
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "li_jun",
+    "name": "李军",
+    "description": "十二队长之一，代号鬼火；碧绿鬼火可焚烧灵异，也能形成鬼域。",
+    "domain": "faction_headquarters",
+    "location": "hq_hall",
+    "text": "李军把打火机在指间转了一圈：“我的火能烧灵异，也能烧到你。想清楚再靠近。”",
+    "choices": [
+      [
+        "lj_fire",
+        "请他在走廊留一道火线",
+        "碧绿的火焰沿着墙根铺开，暂时封住了走廊。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "oil_lamp",
+            "quantity": 1
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "fire_line",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "lj_cost",
+        "问鬼火的代价",
+        "“烧得越多，复苏越快。就这么简单。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "fire_domain"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "cao_yang",
+    "name": "曹洋",
+    "description": "十二队长之一；能力与来历在原著中着墨较少。",
+    "domain": "faction_headquarters",
+    "location": "hq_hall",
+    "text": "曹洋靠在门边：“总部开会，从来不是为了解决问题，是为了分配问题。”",
+    "choices": [
+      [
+        "cy_intel",
+        "交换一份情报",
+        "他递来一张写着三个代号的纸条。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "captain_intel",
+            "value": true
+          },
+          {
+            "type": "resource_reward",
+            "resource": "soul_shards",
+            "amount": 2
+          }
+        ]
+      ],
+      [
+        "cy_later",
+        "问十二队长的格局",
+        "“有人守城，有人守人，有人守着自己那点东西。”",
+        [
+          {
+            "type": "san_change",
+            "amount": 5
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "a_hong",
+    "name": "阿红",
+    "description": "代号鬼妆；用妆容把一个人画成另一个人，从而彻底替代。",
+    "domain": "faction_circle",
+    "location": "circle_room",
+    "text": "阿红对着镜子补妆，镜子里的人比她慢了半拍：“你要不要也换一张脸？”",
+    "choices": [
+      [
+        "ah_face",
+        "请她替你改容",
+        "她替你描了几笔，你觉得镜子里的人陌生了一点。",
+        [
+          {
+            "type": "san_change",
+            "amount": -5
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "face_changed",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "ah_rule",
+        "问鬼妆的破绽",
+        "“妆容花了，人就没了。很简单。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "paint_person"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "zhang_lei",
+    "name": "张雷",
+    "description": "代号食鬼者；吞食厉鬼，把力量据为己有。",
+    "domain": "faction_forum",
+    "location": "forum_ring",
+    "text": "张雷嘴角还沾着黑色的碎屑：“你身上那只鬼，闻起来不错。”",
+    "choices": [
+      [
+        "zl_limit",
+        "问吞鬼的上限",
+        "“吃不下的，会从我身上长出来。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "eat_absorb"
+          }
+        ]
+      ],
+      [
+        "zl_gift",
+        "讨一件压制之物",
+        "他吐出一截布，扔在你脚边。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "corpse_shroud",
+            "quantity": 1
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "xiong_wenwen",
+    "name": "熊文文",
+    "description": "代号灵童；能预知未来一小时，但只能预知、不能改变。",
+    "domain": "training_base",
+    "location": "base_dorm",
+    "text": "小孩坐在床沿晃腿：“我看见了。你会在这里死一次，但不是今天。”",
+    "choices": [
+      [
+        "xw_foresee",
+        "请他预知接下来的路",
+        "他闭上眼，再睁开时脸色白了一层。",
+        [
+          {
+            "type": "san_change",
+            "amount": -8
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "foreseen",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "xw_limit",
+        "问预知的限制",
+        "“只能看，不能改。改了，下一次就更难看。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "foresee_hour"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "zhang_dong",
+    "name": "张洞",
+    "description": "民国七老之首，古宅老人；能力是「抹除」，让鬼直接沉睡。",
+    "domain": "faction_seven_elders",
+    "location": "manor_shadow",
+    "text": "老人坐在红棺边，没有抬头：“你们这一代，总想赢。我们当年只想让它停下来。”",
+    "choices": [
+      [
+        "zd_erase",
+        "请教「抹除」",
+        "他抬手，指向你身后——那里原本什么都没有，现在也什么都没有。",
+        [
+          {
+            "type": "unlock_ability",
+            "ability_ref": "legacy_erase"
+          },
+          {
+            "type": "san_change",
+            "amount": -10
+          }
+        ],
+        [
+          {
+            "type": "story_flag_matches",
+            "flag": "clue_zhang_dong",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "zd_price",
+        "问代价",
+        "“抹掉的东西，不会回来。包括你自己的一部分。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "zhang_dong_met",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 10
+          }
+        ]
+      ]
+    ],
+    "canon": "明确",
+    "canon_note": "「规律鬼」「万法不侵」属同人设定，未采。"
+  },
+  {
+    "id": "luo_wensong",
+    "name": "罗文松",
+    "description": "敲门鬼的本体，鬼邮局创建者与首任管理者；门系必死规律可无限叠加。",
+    "domain": "faction_seven_elders",
+    "location": "post_office_ruin",
+    "text": "老人把一封信放在柜台上：“邮局不是邮局，是筛子。你们都是筛下来的。”",
+    "choices": [
+      [
+        "lws_gate",
+        "请教门系规律",
+        "“敲门、开门、熄灯。三件事，做到一件就够了。”",
+        [
+          {
+            "type": "unlock_ability",
+            "ability_ref": "legacy_gate"
+          },
+          {
+            "type": "reveal_rule",
+            "rule_ref": "three_knocks"
+          }
+        ],
+        [
+          {
+            "type": "story_flag_matches",
+            "flag": "clue_luo_wensong",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "lws_letter",
+        "收下那封信",
+        "信封上没有邮戳，收件人一栏是你的名字。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "lacquer_box",
+            "quantity": 1
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ]
+      ]
+    ],
+    "canon": "明确",
+    "canon_note": "「关灯鬼/堵门鬼」属推断，未单列。"
+  },
+  {
+    "id": "luo_qian",
+    "name": "罗千",
+    "description": "坟场主；埋葬现世，被埋之物无法重启。留下媒介，可被招魂出手一次。",
+    "domain": "faction_seven_elders",
+    "location": "graveyard",
+    "text": "坟场主把铁锹插进土里：“埋下去的东西，就别再挖出来。”",
+    "choices": [
+      [
+        "lq_bury",
+        "请教埋葬",
+        "“坟土不挑对象。人、鬼、时代，都能埋。”",
+        [
+          {
+            "type": "unlock_ability",
+            "ability_ref": "legacy_bury"
+          },
+          {
+            "type": "item_add",
+            "item_ref": "ghost_shovel",
+            "quantity": 1
+          }
+        ],
+        [
+          {
+            "type": "story_flag_matches",
+            "flag": "clue_luo_qian",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "lq_medium",
+        "要一份媒介",
+        "他从土里摸出一小袋坟土，递给你。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "grave_soil",
+            "quantity": 2
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "luo_qian_medium",
+            "value": true
+          }
+        ]
+      ]
+    ],
+    "canon": "明确",
+    "canon_note": "「坟土类鬼名」原著未明确。"
+  },
+  {
+    "id": "li_qingzhi",
+    "name": "李庆之",
+    "description": "凯撒酒店的高大男尸；完整鬼影与柴刀的原主，以媒介隔空肢解。",
+    "domain": "faction_seven_elders",
+    "location": "elder_hall",
+    "text": "男尸站在牌位厅角落，尸水在地面积成一小滩：“刀给你，命也给你。想清楚。”",
+    "choices": [
+      [
+        "lqz_cut",
+        "接过柴刀",
+        "刀柄是湿的。你握住它时，听见很远的地方有东西被切开。",
+        [
+          {
+            "type": "unlock_ability",
+            "ability_ref": "legacy_cut"
+          },
+          {
+            "type": "item_add",
+            "item_ref": "chopper",
+            "quantity": 1
+          }
+        ],
+        [
+          {
+            "type": "story_flag_matches",
+            "flag": "clue_li_qingzhi",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "lqz_shadow",
+        "问鬼影的去向",
+        "“头在大川，身子在商场。剩下的，看你运气。”",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "shadow_takeover"
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ]
+      ]
+    ],
+    "canon": "明确"
+  },
+  {
+    "id": "meng_xiaodong",
+    "name": "孟小董",
+    "description": "301 室提菜篮的老婆婆；无限入侵，替死娃娃的制作者。",
+    "domain": "faction_seven_elders",
+    "location": "herb_shop",
+    "text": "老婆婆把菜篮放在柜台上：“你要几个我？一个不够，就多来几个。”",
+    "choices": [
+      [
+        "mxd_replace",
+        "请教「替换」",
+        "她眨了眨眼，你发现自己站在了她的位置。",
+        [
+          {
+            "type": "unlock_ability",
+            "ability_ref": "legacy_replace"
+          },
+          {
+            "type": "san_change",
+            "amount": -10
+          }
+        ],
+        [
+          {
+            "type": "story_flag_matches",
+            "flag": "clue_meng_xiaodong",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "mxd_doll",
+        "讨一个替死娃娃",
+        "“用完就没了。别省，也别乱用。”",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "substitute_doll",
+            "quantity": 2
+          }
+        ]
+      ]
+    ],
+    "canon": "明确",
+    "canon_note": "「以照片、遗物为媒介」属同人，未采。"
+  },
+  {
+    "id": "zhang_youhong",
+    "name": "张幼红（红姐）",
+    "description": "七老之一，死得最早；借柳青青之身苏醒，木偶人可复制六老六成灵异。",
+    "domain": "faction_seven_elders",
+    "location": "post_office_ruin",
+    "text": "红姐坐在邮局台阶上补妆：“红姐。既不是张幼红，也不是柳青青。”",
+    "choices": [
+      [
+        "zyh_copy",
+        "请教「复制」",
+        "她打了个响指，身后站出六个模糊的人影。",
+        [
+          {
+            "type": "unlock_ability",
+            "ability_ref": "legacy_copy"
+          },
+          {
+            "type": "item_add",
+            "item_ref": "cheongsam",
+            "quantity": 1
+          }
+        ],
+        [
+          {
+            "type": "story_flag_matches",
+            "flag": "clue_zhang_youhong",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "zyh_price",
+        "问雇佣的价码",
+        "“二十块鬼钱，一个国王。你有吗？”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "hong_jie_hired",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 5
+          }
+        ]
+      ]
+    ],
+    "canon": "明确",
+    "canon_note": "「张洞之妹」属同人污染，已剔除；「九层/十层」两说未采。"
+  },
+  {
+    "id": "zhang_bohua_elder",
+    "name": "张伯华",
+    "description": "七老中最后去世的一位；药铺老人，药箱可强行压住复苏，药效过后反噬更凶。",
+    "domain": "faction_seven_elders",
+    "location": "herb_shop",
+    "text": "老人正在碾药：“药铺要是关了，民国这一代就算彻底过去了。”",
+    "choices": [
+      [
+        "zbh_suppress",
+        "请教「压制」",
+        "他包了一包药：“压得住，但压不久。”",
+        [
+          {
+            "type": "unlock_ability",
+            "ability_ref": "legacy_suppress"
+          },
+          {
+            "type": "item_add",
+            "item_ref": "medicine_box",
+            "quantity": 1
+          }
+        ],
+        [
+          {
+            "type": "story_flag_matches",
+            "flag": "clue_zhang_bohua",
+            "value": true
+          }
+        ]
+      ],
+      [
+        "zbh_fourth",
+        "问第四种存在",
+        "“人驾驭鬼，早晚被鬼吃掉。那就让鬼来当人。”",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "fourth_way",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": 10
+          }
+        ]
+      ]
+    ],
+    "canon": "明确",
+    "canon_note": "「鬼脑」「大鸿中药铺」属衍生设定，未采。"
+  }
+]

@@ -1,0 +1,688 @@
+[
+  {
+    "id": "mall_cache",
+    "name": "商场补给点",
+    "description": "消防栓后面藏着一只总部补给箱。",
+    "domain": "mall_headswap",
+    "nodes": [
+      [
+        "mall_supply",
+        "mall_entrance",
+        "消防栓后面有一只落灰的补给箱，锁是总部制式。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "holy_water",
+            "quantity": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "mall_bodies",
+    "name": "假模特下的尸体",
+    "description": "模特底座里塞着失踪者的衣物。",
+    "domain": "mall_headswap",
+    "nodes": [
+      [
+        "mall_clue",
+        "mall_atrium",
+        "你掀开一个模特底座，里面塞着一件校服，口袋里有一张学生证。",
+        [
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "village_supply",
+    "name": "村口供品",
+    "description": "每家每户门口的饭都是新的。",
+    "domain": "huanggang_village",
+    "nodes": [
+      [
+        "village_rice",
+        "village_road",
+        "你端起一碗饭，碗底压着一张黄纸。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "yellow_paper",
+            "quantity": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "village_well_echo",
+    "name": "井底的回声",
+    "description": "井底传来的不是水声。",
+    "domain": "huanggang_village",
+    "nodes": [
+      [
+        "village_echo",
+        "village_well",
+        "你朝井里喊了一声，回声比你晚了两秒，而且不是你的声音。",
+        [
+          {
+            "type": "san_change",
+            "amount": -5
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "city_medical",
+    "name": "医院产房记录",
+    "description": "记录停在同一页。",
+    "domain": "hungry_ghost_city",
+    "nodes": [
+      [
+        "city_record",
+        "city_hospital",
+        "产房记录停在同一页：同一个时间，同一个名字，重复了十七次。",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "hungry_phases"
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "city_supply",
+    "name": "军车补给",
+    "description": "高架桥下有一辆被弃的军车。",
+    "domain": "hungry_ghost_city",
+    "nodes": [
+      [
+        "city_army",
+        "city_evac",
+        "军车后厢没锁，急救包还在。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "holy_water",
+            "quantity": 2
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "bus_ticket",
+    "name": "褪色的车票",
+    "description": "车票上的终点站被人反复涂改。",
+    "domain": "ghost_bus",
+    "nodes": [
+      [
+        "bus_clue",
+        "bus_cabin",
+        "你在座位缝里摸到一张车票，终点站被涂改了七次，最后一次写着你的名字。",
+        [
+          {
+            "type": "san_change",
+            "amount": -5
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "hotel_checkin",
+    "name": "登记簿上的名字",
+    "description": "最后一页写着你。",
+    "domain": "kaisa_hotel",
+    "nodes": [
+      [
+        "hotel_book",
+        "hotel_lobby",
+        "登记簿最后一页是你的名字，入住时间是一九八七年。",
+        [
+          {
+            "type": "san_change",
+            "amount": -5
+          },
+          {
+            "type": "reveal_rule",
+            "rule_ref": "memory_edit"
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "base_log",
+    "name": "基地门禁日志",
+    "description": "三十七人进入，零人离开。",
+    "domain": "training_base",
+    "nodes": [
+      [
+        "base_log",
+        "base_gate",
+        "门禁日志显示昨夜 37 人进入，无人离开；最后一屏是卫景的卡。",
+        [
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "base_supply",
+    "name": "地下物资柜",
+    "description": "应急物资柜还没被打开。",
+    "domain": "training_base",
+    "nodes": [
+      [
+        "base_supply",
+        "base_dorm",
+        "宿舍尽头的应急柜里躺着两支封印钉。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "coffin_nail",
+            "quantity": 2
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "gallery_gold",
+    "name": "黄金箔",
+    "description": "后门的墙上贴着黄金箔。",
+    "domain": "art_gallery",
+    "nodes": [
+      [
+        "gallery_gold",
+        "gallery_exit",
+        "你揭下一片黄金箔，背面刻着一行外文。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "gold_box",
+            "quantity": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "post_deadline",
+    "name": "六点熄灯",
+    "description": "走廊的灯在六点整同时熄灭。",
+    "domain": "post_office",
+    "nodes": [
+      [
+        "post_lights",
+        "post_floor2",
+        "六点整，走廊的灯同时熄灭，只有门缝里还有光。",
+        [
+          {
+            "type": "san_change",
+            "amount": -8
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "mansion_toll",
+    "name": "第一次钟响",
+    "description": "钟声响了第一次。",
+    "domain": "wang_mansion",
+    "nodes": [
+      [
+        "mansion_toll1",
+        "mansion_hall",
+        "钟声响了第一次。你回头，发现刚才走过的门不见了。",
+        [
+          {
+            "type": "san_change",
+            "amount": -6
+          },
+          {
+            "type": "reveal_rule",
+            "rule_ref": "time_rewind"
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "lake_money",
+    "name": "鬼街的找零",
+    "description": "摊主找给你一张鬼钱。",
+    "domain": "ghost_lake",
+    "nodes": [
+      [
+        "lake_money",
+        "town_street",
+        "你买了一张纸符，摊主找给你一张鬼钱，纸币上的人脸在动。",
+        [
+          {
+            "type": "item_add",
+            "item_ref": "ghost_money",
+            "quantity": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "room_mirror",
+    "name": "镜中无床",
+    "description": "镜子里的房间少了一张床。",
+    "domain": "room_301",
+    "nodes": [
+      [
+        "room_mirror",
+        "room_bedroom",
+        "镜子里的房间少了一张床，多了一个站着的人。",
+        [
+          {
+            "type": "san_change",
+            "amount": -8
+          },
+          {
+            "type": "reveal_rule",
+            "rule_ref": "multi_ghost"
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "town_case",
+    "name": "卫生所病例",
+    "description": "同一种症状，十七份。",
+    "domain": "baishui_town",
+    "nodes": [
+      [
+        "town_case",
+        "town_clinic",
+        "十七份病例，症状完全相同：患者声称自己看见了第三只眼。",
+        [
+          {
+            "type": "reveal_rule",
+            "rule_ref": "see_truth"
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "ship_chart",
+    "name": "被改过的坐标",
+    "description": "航海图上的港口不存在。",
+    "domain": "captain_ship",
+    "nodes": [
+      [
+        "ship_chart",
+        "ship_cabin",
+        "航海图上的港口不存在，坐标被人用红笔改过，笔迹和船长日志一样。",
+        [
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "clue_post_first_keeper",
+    "name": "首任管理者",
+    "description": "邮局墙上有一块旧木牌。",
+    "domain": "post_office",
+    "nodes": [
+      [
+        "clue_post_keeper",
+        "post_lobby",
+        "木牌上刻着历任管理者，第一行是「罗文松」，字迹被反复描过。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_luo_wensong",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "clue_hotel_chopper",
+    "name": "刀背上的名字",
+    "description": "柴刀上刻着三个字。",
+    "domain": "kaisa_hotel",
+    "nodes": [
+      [
+        "clue_hotel_chopper",
+        "hotel_kitchen",
+        "后厨的柴刀刀背刻着「李庆之」，血迹沿着刻痕渗进去。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_li_qingzhi",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "clue_room_basket",
+    "name": "菜篮与画像",
+    "description": "客厅角落有一只菜篮。",
+    "domain": "room_301",
+    "nodes": [
+      [
+        "clue_room_basket",
+        "room_living",
+        "菜篮底下压着一张画像，画的是年轻时的张洞；背面写着一个「孟」字。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_meng_xiaodong",
+            "value": true
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "final_name",
+    "name": "有人在喊你的名字",
+    "description": "声音越来越整齐。",
+    "domain": "finale",
+    "nodes": [
+      [
+        "final_call",
+        "final_city",
+        "街上的人都在喊同一个名字。你听了很久，才发现那是你的名字。",
+        [
+          {
+            "type": "san_change",
+            "amount": -15
+          },
+          {
+            "type": "set_story_flag",
+            "flag": "name_called",
+            "value": true
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "seven_clue_dong",
+    "name": "红棺旁的名字",
+    "description": "红棺内侧刻着一个名字：张洞。刻痕很深，像是自己刻的。",
+    "domain": "faction_seven_elders",
+    "nodes": [
+      [
+        "seven_clue_dong_node",
+        "manor_shadow",
+        "红棺内侧刻着一个名字：张洞。刻痕很深，像是自己刻的。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_zhang_dong",
+            "value": true
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "seven_clue_wensong",
+    "name": "首任管理者名册",
+    "description": "邮局旧址的墙上钉着一块木牌，首任管理者一栏写着：罗文松。",
+    "domain": "faction_seven_elders",
+    "nodes": [
+      [
+        "seven_clue_wensong_node",
+        "post_office_ruin",
+        "邮局旧址的墙上钉着一块木牌，首任管理者一栏写着：罗文松。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_luo_wensong",
+            "value": true
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "seven_clue_qian",
+    "name": "坟场的铁锹",
+    "description": "坟场中央插着一把铁锹，锹柄上刻着「罗」字，泥土永远是湿的。",
+    "domain": "faction_seven_elders",
+    "nodes": [
+      [
+        "seven_clue_qian_node",
+        "graveyard",
+        "坟场中央插着一把铁锹，锹柄上刻着「罗」字，泥土永远是湿的。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_luo_qian",
+            "value": true
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "seven_clue_qingzhi",
+    "name": "牌位后的柴刀",
+    "description": "最右侧牌位后面藏着一把锈柴刀，刀背刻着「李庆之」。",
+    "domain": "faction_seven_elders",
+    "nodes": [
+      [
+        "seven_clue_qingzhi_node",
+        "elder_hall",
+        "最右侧牌位后面藏着一把锈柴刀，刀背刻着「李庆之」。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_li_qingzhi",
+            "value": true
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "seven_clue_meng",
+    "name": "菜篮与画像",
+    "description": "药铺柜台下有一只旧菜篮，篮底压着一张年轻男人的画像——眉眼像张洞。",
+    "domain": "faction_seven_elders",
+    "nodes": [
+      [
+        "seven_clue_meng_node",
+        "herb_shop",
+        "药铺柜台下有一只旧菜篮，篮底压着一张年轻男人的画像——眉眼像张洞。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_meng_xiaodong",
+            "value": true
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "seven_clue_youhong",
+    "name": "木偶的针脚",
+    "description": "一只半成品木偶躺在邮袋里，衣角绣着「红」字，针脚是新的。",
+    "domain": "faction_seven_elders",
+    "nodes": [
+      [
+        "seven_clue_youhong_node",
+        "post_office_ruin",
+        "一只半成品木偶躺在邮袋里，衣角绣着「红」字，针脚是新的。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_zhang_youhong",
+            "value": true
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  },
+  {
+    "id": "seven_clue_bohua",
+    "name": "药方上的落款",
+    "description": "药柜最下层压着一叠药方，落款全是「张伯华」，最晚一张写着「压不住了」。",
+    "domain": "faction_seven_elders",
+    "nodes": [
+      [
+        "seven_clue_bohua_node",
+        "herb_shop",
+        "药柜最下层压着一叠药方，落款全是「张伯华」，最晚一张写着「压不住了」。",
+        [
+          {
+            "type": "set_story_flag",
+            "flag": "clue_zhang_bohua",
+            "value": true
+          },
+          {
+            "type": "increment_counter",
+            "counter": "clues_found",
+            "amount": 1
+          },
+          {
+            "type": "san_change",
+            "amount": -5
+          }
+        ],
+        []
+      ]
+    ]
+  }
+]

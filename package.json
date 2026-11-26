@@ -1,0 +1,52 @@
+{
+  "name": "karin-plugin-ghost-domain",
+  "version": "0.1.0",
+  "description": "鬼域求生 · 灵异事件调查文字 Roguelite（Karin 版）",
+  "type": "module",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "node --import tsx src/app.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node --experimental-strip-types --no-warnings scripts/smoke.ts",
+    "smoke:party": "node --experimental-strip-types --no-warnings scripts/smoke-party.ts",
+    "e2e:onebot": "node scripts/e2e-onebot.mjs",
+    "content:build": "node --experimental-strip-types --no-warnings scripts/build-content.ts",
+    "content:check": "node --experimental-strip-types --no-warnings scripts/build-content.ts --check",
+    "content:catalog": "node --experimental-strip-types --no-warnings scripts/export-catalog.ts"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "node-karin": ">=1.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "node-karin": "^1.15.0",
+    "tsdown": "^0.22.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  },
+  "karin": {
+    "main": "src/index.ts",
+    "apps": [
+      "dist/apps"
+    ],
+    "ts-apps": [
+      "src/apps"
+    ],
+    "static": [
+      "resources"
+    ],
+    "files": [
+      "config",
+      "content",
+      "resources"
+    ]
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

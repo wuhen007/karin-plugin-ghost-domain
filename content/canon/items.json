@@ -1,0 +1,672 @@
+[
+  {
+    "id": "ghost_candle",
+    "schema_version": 1,
+    "name": "鬼烛",
+    "description": "点燃后烛光范围内不被厉鬼袭击；对鬼婴可令其停顿并暴露弱点。",
+    "target_types": [
+      "ghost",
+      "controlled_ghost",
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "illuminate",
+        "turns": 2,
+        "skip_actions": 1,
+        "damage_multiplier": 1.5
+      }
+    ]
+  },
+  {
+    "id": "coffin_nail",
+    "schema_version": 1,
+    "name": "棺材钉",
+    "description": "钉住 S 级厉鬼的封印钉，大幅提高捕获成功率；取出即释放。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "capture_bonus",
+        "amount": 0.35
+      }
+    ]
+  },
+  {
+    "id": "grave_soil",
+    "schema_version": 1,
+    "name": "坟土",
+    "description": "黄岗村坟土，用于临时压制刚死不久的灵异。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "capture_bonus",
+        "amount": 0.2
+      }
+    ]
+  },
+  {
+    "id": "holy_water",
+    "schema_version": 1,
+    "name": "符水",
+    "description": "总部配发的恢复补给。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 2,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 10
+      }
+    ]
+  },
+  {
+    "id": "red_paper",
+    "schema_version": 1,
+    "name": "红纸",
+    "description": "贴在鬼眼上可压制厉鬼复苏（杨间早期靠它续命）。",
+    "target_types": [
+      "controlled_ghost",
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "san_change",
+        "amount": 10
+      }
+    ]
+  },
+  {
+    "id": "yellow_paper",
+    "schema_version": 1,
+    "name": "黄纸",
+    "description": "贴在活人身上可令其沉睡但不死，用于压制被灵异侵蚀者。",
+    "target_types": [
+      "player",
+      "controlled_ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "san_change",
+        "amount": 15
+      }
+    ]
+  },
+  {
+    "id": "ghost_scissors",
+    "schema_version": 1,
+    "name": "鬼剪刀",
+    "description": "可看见并剪断诅咒的线；只能剪联系，不能杀鬼（剪断判定待补充）。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 12
+      }
+    ]
+  },
+  {
+    "id": "ghost_rope_item",
+    "schema_version": 1,
+    "name": "鬼绳",
+    "description": "缠住目标后将其吊死，驭鬼者也极难挣脱；对鬼寿衣无效。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "bound",
+        "turns": 2
+      }
+    ]
+  },
+  {
+    "id": "ghost_mirror_item",
+    "schema_version": 1,
+    "name": "鬼镜",
+    "description": "照镜留影，可让人复活，但必须释放镜中一只鬼作为交换（复活机制待补充）。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 25
+      }
+    ]
+  },
+  {
+    "id": "ghost_camera",
+    "schema_version": 1,
+    "name": "鬼相机",
+    "description": "拍到鬼的全身即可把它关进照片；失败则拍摄者被关进去。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "capture_bonus",
+        "amount": 0.45
+      }
+    ]
+  },
+  {
+    "id": "music_box",
+    "schema_version": 1,
+    "name": "八音盒",
+    "description": "音乐期间持有人绝对不会死，但不保证不被袭击。",
+    "target_types": [
+      "player",
+      "controlled_ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "undying",
+        "turns": 3
+      }
+    ]
+  },
+  {
+    "id": "corpse_shroud",
+    "schema_version": 1,
+    "name": "裹尸布",
+    "description": "包裹厉鬼可彻底压制其行动，至今无失败记录。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "bound",
+        "turns": 2
+      }
+    ]
+  },
+  {
+    "id": "ghost_door",
+    "schema_version": 1,
+    "name": "鬼门",
+    "description": "完全打开会有厉鬼从门后走出；开一条缝不会触发。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 30
+      }
+    ]
+  },
+  {
+    "id": "ghost_porcelain",
+    "schema_version": 1,
+    "name": "鬼瓷",
+    "description": "把写有名字的物品压在鬼瓷下，可将人登记为受庇护者。",
+    "target_types": [
+      "player",
+      "controlled_ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "sheltered",
+        "turns": 3
+      }
+    ]
+  },
+  {
+    "id": "ghost_money",
+    "schema_version": 1,
+    "name": "鬼钱",
+    "description": "太平古镇鬼街通用货币，可买通厉鬼（交易系统待补充）。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "san_change",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "substitute_doll",
+    "schema_version": 1,
+    "name": "替死娃娃",
+    "description": "把厉鬼的袭击转移到娃娃身上，替持有者死一次。",
+    "target_types": [
+      "player",
+      "controlled_ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "substitute",
+        "turns": 2
+      }
+    ]
+  },
+  {
+    "id": "ghost_taxi",
+    "schema_version": 1,
+    "name": "鬼出租车",
+    "description": "车内隔绝厉鬼袭击，可逃生；行驶路线不受控制。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "safe_ride",
+        "turns": 2
+      }
+    ]
+  },
+  {
+    "id": "soul_bottle",
+    "schema_version": 1,
+    "name": "魂瓶",
+    "description": "民国老宅流出的收纳型灵异，可暂存魂魄与灵异。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "capture_bonus",
+        "amount": 0.25
+      }
+    ]
+  },
+  {
+    "id": "ghost_shroud_cloth",
+    "schema_version": 1,
+    "name": "鬼寿衣",
+    "description": "穿上后几乎免疫鬼的袭击，但防不了规则型必死。",
+    "target_types": [
+      "controlled_ghost",
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "immune",
+        "turns": 2
+      }
+    ]
+  },
+  {
+    "id": "pendulum_item",
+    "schema_version": 1,
+    "name": "摆钟",
+    "description": "钟声响起可让时间回到某个节点（战场回溯待补充）。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "rewind",
+        "turns": 1
+      }
+    ]
+  },
+  {
+    "id": "black_umbrella",
+    "schema_version": 1,
+    "name": "黑色雨伞",
+    "description": "撑开后形成伞下世界，雨中的灵异无法侵入。",
+    "target_types": [
+      "player",
+      "controlled_ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "sheltered",
+        "turns": 3
+      }
+    ]
+  },
+  {
+    "id": "wish_sticker",
+    "schema_version": 1,
+    "name": "愿望贴纸",
+    "description": "写下愿望贴在指定处，愿望会以扭曲的方式实现。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "san_change",
+        "amount": 20
+      }
+    ]
+  },
+  {
+    "id": "soul_incense",
+    "schema_version": 1,
+    "name": "招魂香",
+    "description": "点燃后可招来亡魂、接引过去与未来的人。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "san_change",
+        "amount": 15
+      }
+    ]
+  },
+  {
+    "id": "satellite_phone",
+    "schema_version": 1,
+    "name": "卫星定位手机",
+    "description": "总部配发，可强制接通、定位、单向监听。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "comm",
+        "turns": 2
+      }
+    ]
+  },
+  {
+    "id": "gold_box",
+    "schema_version": 1,
+    "name": "黄金制品",
+    "description": "唯一不受鬼力量影响的物质，可封印、隔绝、阻断。",
+    "target_types": [
+      "player",
+      "ghost",
+      "controlled_ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "sealed",
+        "turns": 3
+      }
+    ]
+  },
+  {
+    "id": "chopper",
+    "schema_version": 1,
+    "name": "柴刀",
+    "description": "砍人鬼的锈迹柴刀，被砍者一刀两断。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 25
+      }
+    ]
+  },
+  {
+    "id": "embroidered_shoes",
+    "schema_version": 1,
+    "name": "绣花鞋",
+    "description": "一双会自己走动的鞋，穿上会被带走。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "carried",
+        "turns": 1
+      }
+    ]
+  },
+  {
+    "id": "oil_lamp",
+    "schema_version": 1,
+    "name": "油灯",
+    "description": "照亮灵异之地，灯灭即危险。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "illuminate",
+        "turns": 2,
+        "skip_actions": 0,
+        "damage_multiplier": 1.3
+      }
+    ]
+  },
+  {
+    "id": "skin_lantern",
+    "schema_version": 1,
+    "name": "人皮灯笼",
+    "description": "以人皮为罩的灯，可照出鬼的真身。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "illuminate",
+        "turns": 3,
+        "skip_actions": 1,
+        "damage_multiplier": 1.5
+      }
+    ]
+  },
+  {
+    "id": "dead_banner",
+    "schema_version": 1,
+    "name": "死人幡",
+    "description": "招魂引路，插在坟头可暂时安抚游魂。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "pacified",
+        "turns": 1
+      }
+    ]
+  },
+  {
+    "id": "master_chair",
+    "schema_version": 1,
+    "name": "太师椅",
+    "description": "张洞寄身之物，坐上可与民国人物接触。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "san_change",
+        "amount": 25
+      }
+    ]
+  },
+  {
+    "id": "lacquer_box",
+    "schema_version": 1,
+    "name": "金漆木盒",
+    "description": "罗文松死后留在尸体口袋，用于定位鬼邮局。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "locate",
+        "turns": 1
+      }
+    ],
+    "canon": "明确"
+  },
+  {
+    "id": "ghost_shovel",
+    "schema_version": 1,
+    "name": "鬼铁锹",
+    "description": "罗千的器物，锹头粘着永远干不了的泥土。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "damage",
+        "amount": 20
+      }
+    ],
+    "canon": "明确"
+  },
+  {
+    "id": "black_coffin",
+    "schema_version": 1,
+    "name": "黑棺",
+    "description": "压制力强于红棺，可阻止复苏；张伯华以它自葬。",
+    "target_types": [
+      "player",
+      "controlled_ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "sealed",
+        "turns": 3
+      }
+    ],
+    "canon": "明确"
+  },
+  {
+    "id": "medicine_box",
+    "schema_version": 1,
+    "name": "药箱",
+    "description": "产出压制复苏的中药，无使用风险但有保质期；药效一过反噬更凶（反噬数值待补充）。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "heal",
+        "amount": 20
+      }
+    ],
+    "canon": "明确"
+  },
+  {
+    "id": "cheongsam",
+    "schema_version": 1,
+    "name": "旗袍",
+    "description": "张幼红的衣物，可阻挡灵异力量的袭击。",
+    "target_types": [
+      "player",
+      "controlled_ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "immune",
+        "turns": 2
+      }
+    ],
+    "canon": "明确"
+  },
+  {
+    "id": "red_heels",
+    "schema_version": 1,
+    "name": "红色高跟鞋",
+    "description": "免疫以脚印为媒介的灵异，并留下脚印反复召唤尸体。",
+    "target_types": [
+      "player"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "footprint_immune",
+        "turns": 2
+      }
+    ],
+    "canon": "明确"
+  },
+  {
+    "id": "copper_coin",
+    "schema_version": 1,
+    "name": "铜钱",
+    "description": "引鬼、干扰；连船长也难以避免，仅复苏的张洞可无视。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "interfere",
+        "turns": 1
+      }
+    ],
+    "canon": "明确"
+  },
+  {
+    "id": "puppet_doll",
+    "schema_version": 1,
+    "name": "人偶娃娃",
+    "description": "与它对视即被盯上；会把攻击转移并与袭击者相互对抗。",
+    "target_types": [
+      "ghost"
+    ],
+    "uses": 1,
+    "effects": [
+      {
+        "type": "apply_status",
+        "status": "redirect",
+        "turns": 2
+      }
+    ],
+    "canon": "明确"
+  }
+]

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+@karinjs/
+*.log
+.DS_Store
+
+# 生成的章节内容包（由 content/canon 重建：npm run content:build）
+content/packs/

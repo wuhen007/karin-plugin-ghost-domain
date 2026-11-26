@@ -1,0 +1,19 @@
+{
+  "render": {
+    "maxButtons": 5,
+    "buttonsPerRow": 3,
+    "keyboard": "auto"
+  },
+  "game": {
+    "maxGhostSlots": 2
+  },
+  "content": {
+    "strict": true,
+    "activePacks": []
+  },
+  "admin": {
+    "users": [],
+    "groups": [],
+    "allowGroupOwner": true
+  }
+}
