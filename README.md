@@ -21,8 +21,8 @@ git clone git@github.com:wuhen007/karin-plugin-ghost-domain.git
 cd karin-plugin-ghost-domain
 npm install
 
-# 2) 生成章节内容包（仓库只带首章，其余由正典数据生成）
-npm run content:build
+# 2) 内容包已随仓库提供；只有修改 content/canon 后才需要重新生成
+# npm run content:build
 
 # 3) 回到 Karin 根目录，确认 .env 里 RUNTIME=tsx
 cd ../../..
@@ -77,10 +77,10 @@ command: 1
 
 ## 内容数据
 
-正典数据在 `content/canon/`（188 条），`content/packs/` 是生成产物：
+正典数据在 `content/canon/`（188 条），`content/packs/` 是生成产物，已随仓库提交：
 
 ```bash
-npm run content:build     # 生成 25 个章节包（seven_school 为手写基线，随仓库提供）
+npm run content:build     # 重建 25 个章节包（seven_school 为手写基线，不参与生成）
 npm run content:check     # 只比对不写盘，有差异退出码 1
 npm run content:catalog   # 生成 docs/正典清单.md（本地查看，不提交）
 ```
@@ -100,14 +100,14 @@ src/
 ├── handlers/commands.ts # 玩家指令 + 管理指令
 └── storage/repository.ts# SQLite 存档（node:sqlite，零原生依赖）
 content/canon/           # 正典数据（唯一事实源）
-content/packs/           # 章节包：seven_school 手写，其余由 content:build 生成
+content/packs/           # 全量章节包（随仓库提交，可由 content:build 重建）
 scripts/                 # 内容构建 / 清单导出
 ```
 
 ## 已知限制
 
 - QQ 官方键盘需要真实机器人资质验证，OneBot 系只有文本按钮提示。
-- 章节内容包不全量入库，克隆后必须跑一次 `content:build`。
+- 章节包由 `content/canon` 生成，直接改 `content/packs` 里的 JSON 会在下次 `content:build` 时被覆盖。
 - 存档为本地 SQLite，换机器需自行迁移 `data/campaign.sqlite3`。
 
 ## License
