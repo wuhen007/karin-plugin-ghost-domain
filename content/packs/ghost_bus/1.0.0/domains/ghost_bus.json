@@ -197,5 +197,68 @@
   },
   "extraction": {
     "location_ref": "bus_off"
-  }
+  },
+  "variants": [
+    {
+      "id": "bus_full_house",
+      "name": "满座夜行",
+      "weight": 1,
+      "flag": "bus_full",
+      "intro": "35 个座位座无虚席——每一位「乘客」都目视前方，姿势一致，随着车身轻轻摇晃。车门在你们上车后立刻关闭。",
+      "pressure_delta": 6,
+      "node_clues": {
+        "bus_cabin": [
+          "35 个座位座无虚席，所有乘客的姿势随车身同步摇晃——「多一个人，多一份风险」，你上车的那一刻就占了第 36 位。"
+        ]
+      }
+    },
+    {
+      "id": "bus_stall_risk",
+      "name": "引擎异响",
+      "weight": 1,
+      "flag": "bus_stalling",
+      "intro": "引擎声里混着不规则的空转。每一次空转，车厢里的温度就降半度——这辆车离熄火越来越近。熄火是唯一的下车窗口，也是最凶险的时刻。",
+      "pressure_delta": 9,
+      "node_clues": {
+        "bus_rear": [
+          "引擎的空转间隔在缩短——熄火临近。熄火后车门会开，车上的人与鬼必须下车，一个都留不得。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "crying_grave": {
+          "attack_multiplier": 1.2
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "bus_fare",
+      "title": "无人售票箱",
+      "text": [
+        "上车的瞬间，无人售票箱自己亮了。投币口上方浮出一行字：「本次行程，一人一命。」"
+      ],
+      "options": [
+        {
+          "id": "pay_money",
+          "label": "投进随身的鬼钱",
+          "text": "鬼钱落进箱底，清脆一响。字熄了——它认这种钱。这一程，你的「座位」是买来的。",
+          "item_cost": "ghost_money"
+        },
+        {
+          "id": "pay_finger",
+          "label": "犹豫的瞬间，指尖被投币口咬了一口",
+          "text": "你还没决定，投币口先动了——一枚血珠落进箱底，字熄了。它先斩后奏，你为这一程付了定金。",
+          "san_delta": -6,
+          "hp_delta": -8
+        },
+        {
+          "id": "refuse",
+          "label": "不投，赌它不敢当众动手",
+          "text": "你缩回手。字没熄，但也没追。你注意到——没有投币的那个座位，比别的座位更凉。",
+          "pressure_delta": 7
+        }
+      ]
+    }
+  ]
 }

@@ -222,5 +222,69 @@
   },
   "extraction": {
     "location_ref": "hotel_backdoor"
-  }
+  },
+  "variants": [
+    {
+      "id": "hotel_footprints",
+      "name": "湿脚印巡逻",
+      "weight": 1,
+      "flag": "hotel_footprints",
+      "intro": "酒店大堂到电梯间一路都是湿脚印。前台的服务生目光笔直，谁也没看——脚印的主人正在楼上某一层，一步一步地走。",
+      "pressure_delta": 6,
+      "node_clues": {
+        "hotel_corridor": [
+          "湿脚印从电梯口延伸进走廊深处，步距极宽、赤足——踩中它踩过的脚印就是被选中。"
+        ]
+      }
+    },
+    {
+      "id": "hotel_newspaper_stack",
+      "name": "报纸满房",
+      "weight": 1,
+      "flag": "hotel_newspapers",
+      "intro": "每一间客房的门缝下都塞着一份当天的报纸。这份报纸，三年前就停刊了。所有房间的电视都开着雪花屏。",
+      "pressure_delta": 8,
+      "node_clues": {
+        "hotel_room": [
+          "每间房的门缝都塞着「今天」的停刊报纸——读得越认真，记忆被改得越深。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "ghost_newspaper": {
+          "attack_multiplier": 1.15
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "hotel_front_desk",
+      "title": "前台的黑名单",
+      "text": [
+        "前台立着一本翻开的登记簿。最新一栏的墨迹未干——登记人姓名的位置，空着，等你落笔。"
+      ],
+      "options": [
+        {
+          "id": "sign_fake",
+          "label": "签一个假名字",
+          "text": "你随手编的名字落在纸上。墨迹瞬间沉进纸里，消失不见。假名字被「收下」了——但登记簿自己翻到了下一页，还在等。",
+          "san_delta": -4
+        },
+        {
+          "id": "sign_true",
+          "label": "一笔一划签下真名",
+          "text": "真名落笔的瞬间，整本登记簿合上了。前台的灯暗了一半——名字被记住的客人，这家酒店不急着动手，它会「送」你到该去的那一层。",
+          "pressure_delta": 6,
+          "grant_clue": true
+        },
+        {
+          "id": "flip_register",
+          "label": "先翻看前一页都登记了谁",
+          "text": "前一页密密麻麻全是名字，每个名字后面都注着房号。你认出其中一个——今天在大堂见过的那位住客。他的房号，是报纸头版照片里那一间。",
+          "grant_clue": true,
+          "san_delta": -5
+        }
+      ]
+    }
+  ]
 }

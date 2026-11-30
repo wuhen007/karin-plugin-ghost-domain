@@ -211,5 +211,69 @@
   },
   "extraction": {
     "location_ref": "base_exit"
-  }
+  },
+  "variants": [
+    {
+      "id": "base_intact",
+      "name": "「一切正常」的基地",
+      "weight": 1,
+      "flag": "base_intact",
+      "intro": "培训基地灯火通明，早操的哨声按时响起。队列、口号、熄灯号——一样不缺。只是整个队列走正步的时候，没有一个人的影子在动。",
+      "pressure_delta": 6,
+      "node_clues": {
+        "base_dorm": [
+          "早操队列步伐整齐，但所有队员的影子都停在原地——被「收编」的人，身体还在按程序运转。"
+        ]
+      }
+    },
+    {
+      "id": "base_wiped",
+      "name": "团灭现场",
+      "weight": 1,
+      "flag": "base_wiped",
+      "intro": "基地是空的。训练大厅的白灰圈还画在地上，圈内的站位空无一人。地下方向传来棺盖摩擦的、瓷器般的声音。",
+      "pressure_delta": 11,
+      "node_clues": {
+        "base_underground": [
+          "白灰同心圆记录着历次「数量判定」——区域内鬼少于三，判定即成立。地下的声音，来自判定成立之后。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "ghost_official": {
+          "attack_multiplier": 1.25
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "base_roster",
+      "title": "点名册",
+      "text": [
+        "训练大厅的讲台上摊着点名册。名册的最后一行写着今天的日期——后面的空格里，工整地印着三个问号。"
+      ],
+      "options": [
+        {
+          "id": "answer_here",
+          "label": "立正，替他们答一声「到」",
+          "text": "你答了一声到。空棺方向的青黑色停顿了一拍——「应名」的人被记进了册子，但也被默认为「在场」。在场，就要凑数。",
+          "san_delta": -6,
+          "grant_clue": true
+        },
+        {
+          "id": "close_roster",
+          "label": "合上点名册，退出大厅",
+          "text": "你合上名册退出大厅。身后传来轻轻的一声——点名册自己翻开了。它还在等下一声「到」。",
+          "pressure_delta": 6
+        },
+        {
+          "id": "add_names",
+          "label": "把三只驭鬼的名字补进空格",
+          "text": "你们把驭鬼的名字写进问号格。名册「认」了这三个名字——鬼的数量，被你们亲手补齐到了安全线。",
+          "san_delta": 5,
+          "grant_clue": true
+        }
+      ]
+    }
+  ]
 }

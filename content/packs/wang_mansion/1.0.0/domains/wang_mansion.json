@@ -204,5 +204,69 @@
   },
   "extraction": {
     "location_ref": "mansion_back"
-  }
+  },
+  "variants": [
+    {
+      "id": "mansion_family_present",
+      "name": "守灵夜",
+      "weight": 1,
+      "flag": "mansion_mourning",
+      "intro": "古宅正办着丧事,白幡挂满了门楣。可你问遍全村——王家最近没有任何人过世。灵堂里的「遗像」,是空白的。",
+      "pressure_delta": 7,
+      "node_clues": {
+        "mansion_hall": [
+          "全村无人过世,灵堂却在办事——白事是给「下一个」预备的。灵堂中央的遗像是空白的,照片框里只有一层雾。"
+        ]
+      }
+    },
+    {
+      "id": "mansion_fifth_generation",
+      "name": "四代将临",
+      "weight": 1,
+      "flag": "mansion_fifth_gen",
+      "intro": "古宅的每面墙都挂满了全家福,一代一张。最新的那张里,一个婴儿的襁褓被空了出来——王家的第四代快出生了,古宅在等。",
+      "pressure_delta": 9,
+      "node_clues": {
+        "mansion_shrine": [
+          "墙上四张全家福,最新的那张里襁褓空着——王家四代将临,守护的强度和「外敌处置」的烈度,都会翻倍。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "wang_ancestor": {
+          "attack_multiplier": 1.2
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "mansion_photo_offer",
+      "title": "递到手边的相机",
+      "text": [
+        "灵堂的守夜人不知何时站在你身边,递来一台老相机:「规矩是,客人走前,要跟主家合张影。」"
+      ],
+      "options": [
+        {
+          "id": "join_photo",
+          "label": "接过相机,拍一张「全家福」",
+          "text": "快门响的一瞬,你看见取景框里四道阴影站到了你身后。照片吐出来——五个人的合影,你站在最边上的位置,身后那位的手,搭在你肩上。",
+          "san_delta": -7,
+          "grant_clue": true
+        },
+        {
+          "id": "decline",
+          "label": "婉拒:「不敢高攀。」",
+          "text": "守夜人看了你一眼,收回了相机。「懂规矩。」他退回阴影里。灵堂的白幡,轻轻晃了一下,像是松了口气。",
+          "san_delta": 3
+        },
+        {
+          "id": "counter_offer",
+          "label": "反问:「主家在哪一位过世?」",
+          "text": "守夜人沉默了很久,指了指空白的遗像:「还没定。今晚走的,算谁的名额。」",
+          "san_delta": -5,
+          "grant_clue": true
+        }
+      ]
+    }
+  ]
 }

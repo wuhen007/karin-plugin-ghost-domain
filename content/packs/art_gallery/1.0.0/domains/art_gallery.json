@@ -187,5 +187,69 @@
   },
   "extraction": {
     "location_ref": "gallery_exit"
-  }
+  },
+  "variants": [
+    {
+      "id": "gallery_open",
+      "name": "「闭馆日」的开放",
+      "weight": 1,
+      "flag": "gallery_open_day",
+      "intro": "艺术馆今天闭馆,但大门为你敞开。所有的画框都罩着灰布——偏偏你要找的那几幅,罩布是新的。",
+      "pressure_delta": 5,
+      "node_clues": {
+        "gallery_hall": [
+          "闭馆日的灰布罩得严严实实,唯独几幅的罩布是新换的——有人替它做了清洁,或者说,替它做了「展示」。"
+        ]
+      }
+    },
+    {
+      "id": "gallery_third_floor",
+      "name": "多出来的三楼",
+      "weight": 1,
+      "flag": "gallery_third_floor",
+      "intro": "导览图上只有两层,电梯的楼层键却有「3」。三楼的展厅没有编号,展出的每一幅画,画的内容都是——你进门时的样子。",
+      "pressure_delta": 9,
+      "node_clues": {
+        "gallery_storage": [
+          "电梯楼层键多出一个「3」,三楼展出的全是「你进门时的样子」——它在作画,画的是每一个看过它的人。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "ghost_painting": {
+          "attack_multiplier": 1.2
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "gallery_ticket",
+      "title": "无人检票口",
+      "text": [
+        "检票口的闸机自己亮了绿灯。检票台上放着一张手写的参观须知:「请勿回顾,请勿留念,请勿闭眼超过十秒。」"
+      ],
+      "options": [
+        {
+          "id": "follow_rules",
+          "label": "照着须知做,低眉顺目地进场",
+          "text": "你全程不看任何画的细节、不拍照、眨眼控制在一秒内。须知是懂行的人写的——照做的人,平安走过整个主展厅。",
+          "san_delta": 4
+        },
+        {
+          "id": "violate_photo",
+          "label": "偏偏拍一张全景,留个证据",
+          "text": "快门响的一瞬,取景框里所有画的角度都变了——它们集体朝向了镜头。你删照片的手指,比快门慢了半拍。",
+          "san_delta": -6,
+          "grant_clue": true
+        },
+        {
+          "id": "read_rules_again",
+          "label": "把须知逐字再看一遍,找潜台词",
+          "text": "须知背面还有一行小字:「以上做不到的,请从藏品库方向离开——那边挂的是镜子,不是画。」",
+          "grant_clue": true,
+          "san_delta": -2
+        }
+      ]
+    }
+  ]
 }

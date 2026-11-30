@@ -27,6 +27,7 @@ const HELP = [
   '/鬼域 委托 — 查看普通/困难委托解锁',
   '/鬼域 开局 七中学校 [单人|团队] [普通|困难] — 私聊默认单人',
   '/鬼域 前进 / 调查 / 交谈 / 选择 — 探索与剧情',
+  '/鬼域 抉择 <序号|强攻> — 灵异规律遭遇与突发异象抉择（陷阱必死，生路需线索）',
   '/鬼域 观察 / 指挥 / 使用 / 捕获 / 护主 / 跳过 — 战斗',
   '/鬼域 死机 <鬼名> — 复苏 ≥70 且存在规则冲突时赌一次厉鬼死机',
   '/鬼域 撤退 / 撤离 / 放弃 — 结束本局',
@@ -79,6 +80,9 @@ export class CommandHandler {
       调查: () => this.adventure(identity, { type: 'investigate' }),
       交谈: () => this.talk(identity, argument),
       选择: () => this.choose(identity, argument),
+      抉择: () => this.decide(identity, argument),
+      选: () => this.decide(identity, argument),
+      强攻: () => this.decide(identity, '强攻'),
       图鉴: () => this.journal(identity),
       出战: () => this.selectGhost(identity, argument),
       观察: () => this.adventure(identity, { type: 'observe', target: argument }),
@@ -419,9 +423,21 @@ export class CommandHandler {
   }
 
   choose(identity: Identity, argument: string): GameResponse {
-    const parts = argument.split(/\s+/, 2)
-    if (parts.length !== 2) return response('格式：`/鬼域 选择 <人物ID> <选项ID>`。')
+    const parts = argument.trim().split(/\s+/).filter(Boolean)
+    if (parts.length === 1) {
+      const run = this.repository.getActiveRun(identity)
+      if (run && ['puzzle', 'situation'].includes(String(run.state?.phase ?? ''))) {
+        return this.decide(identity, parts[0]!)
+      }
+    }
+    if (parts.length !== 2) return response('格式：`/鬼域 选择 <人物ID> <选项ID>`（若处于灵异遭遇抉择中，请用 `/鬼域 抉择 <序号>`）。')
     return this.adventure(identity, { type: 'story_choice', character_id: parts[0], choice_id: parts[1] })
+  }
+
+  decide(identity: Identity, argument: string): GameResponse {
+    const choice = argument.trim()
+    if (!choice) return response('格式：`/鬼域 抉择 <序号>`，或 `/鬼域 抉择 强攻` 正面交战。')
+    return this.adventure(identity, { type: 'choice_card', choice })
   }
 
   commandGhost(identity: Identity, argument: string): GameResponse {
@@ -506,8 +522,15 @@ export class CommandHandler {
       if (run.state.phase === 'battle') return this.solo.responseAfterAction(identity, `已恢复战斗。${this.solo.battleStatusText(run)}`)
       const nodes: any[] = this.registry.get('domains', run.domain_id, run.pack_id, run.pack_version)?.data.nodes ?? []
       const location = nodes[Number(run.state.route?.node_index ?? 0)]?.name ?? '未知地点'
+      if (run.state.phase === 'puzzle' || run.state.phase === 'situation') {
+        return this.solo.responseAfterAction(identity, `单人副本（${run.invite_code}）｜地点：${location}`)
+      }
       if (run.state.phase === 'extraction') return this.solo.responseAfterAction(identity, `你已到达【${location}】，可以安全撤离。`)
-      return response(`单人副本（${run.invite_code}）\n地点：${location}\n发送 \`/鬼域 前进\` 继续调查，或 \`/鬼域 背包\` 查看补给。`)
+      const variantName = run.state.shared?.variant?.name ? `\n现场实况：${run.state.shared.variant.name}` : ''
+      return this.solo.responseAfterAction(
+        identity,
+        `单人副本（${run.invite_code}）\n地点：${location}${variantName}\n发送 \`/鬼域 调查\` 搜集规律线索，\`/鬼域 前进\` 向深处推进，或 \`/鬼域 背包\` 查看补给。`
+      )
     }
     if (run.status === 'active') return this.party.statusResponse(identity)
     return response(`团队副本（待组队）\n邀请码：${run.invite_code}\n队员（${run.member_count}/4）\n准备：${run.ready_count}/${run.member_count}`)

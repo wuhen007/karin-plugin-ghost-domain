@@ -215,5 +215,64 @@
   },
   "extraction": {
     "location_ref": "lake_source"
-  }
+  },
+  "variants": [
+    {
+      "id": "lake_flood_city",
+      "name": "湖水进城",
+      "weight": 1,
+      "flag": "lake_flooding",
+      "intro": "中州市半座城泡在水里。水是静止的,街上的车顶、店铺招牌,全都纹丝不动地「停」在水面下。水里没有一条鱼。",
+      "pressure_delta": 8,
+      "node_clues": {
+        "lake_shore": [
+          "半城被静止的水淹没,水下没有一条鱼——湖水漫过现实,泡在水里的东西,全都成了鬼域的一部分。"
+        ]
+      }
+    },
+    {
+      "id": "lake_low_water",
+      "name": "枯水期",
+      "weight": 1,
+      "flag": "lake_dry",
+      "intro": "鬼湖退到了历史最低水位。湖床露出来——湖底沉着的东西密密麻麻,全是「站着的」。渡口的黑船,搁浅了。",
+      "pressure_delta": 6,
+      "node_clues": {
+        "lake_ferry": [
+          "枯水期湖床露出,沉尸全都「站着」——水位越低,湖底的密度越高。渡船搁浅,意味着这一局没有交易可做。"
+        ]
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "lake_money_find",
+      "title": "水底的鬼钱",
+      "text": [
+        "齐踝的积水里,一枚纸钱贴在你的鞋面上,不沉不漂。纸钱的墨迹是新的——像是刚刚才印出来。"
+      ],
+      "options": [
+        {
+          "id": "take",
+          "label": "捡起来——渡口用得上",
+          "text": "纸钱入手冰凉。你把它贴身收好——在太平古镇,一张鬼钱就是一条命的「渡资」。",
+          "item_gain": "ghost_money",
+          "san_delta": -3
+        },
+        {
+          "id": "leave",
+          "label": "不碰,绕开走",
+          "text": "你绕开了纸钱。走出两步,身后的水响了一声——像是有什么东西收回了递出去的手。",
+          "pressure_delta": 5
+        },
+        {
+          "id": "check_owner",
+          "label": "翻看纸钱的另一面",
+          "text": "纸钱背面印着一行小字:「凭此钱者,可渡一次。不可找零,不可代人。」",
+          "grant_clue": true,
+          "san_delta": -2
+        }
+      ]
+    }
+  ]
 }

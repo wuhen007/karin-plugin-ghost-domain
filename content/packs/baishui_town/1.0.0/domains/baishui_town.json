@@ -211,5 +211,63 @@
   },
   "extraction": {
     "location_ref": "town_exit"
-  }
+  },
+  "variants": [
+    {
+      "id": "town_downpour",
+      "name": "连绵鬼雨",
+      "weight": 1,
+      "flag": "baishui_rain_heavy",
+      "intro": "白水镇的雨比档案记载的更大。镇口封锁线已经被雨水泡烂,整座小镇浸在一片灰白的水雾里,分不清是现代还是几十年前。",
+      "pressure_delta": 7,
+      "node_clues": {
+        "town_rain": [
+          "雨水落石无声,淋雨者皆化鬼奴——唯有屋檐干线与黑色雨伞能隔开这片雨幕鬼域。"
+        ]
+      }
+    },
+    {
+      "id": "town_mirage",
+      "name": "民国残影",
+      "weight": 1,
+      "flag": "baishui_mirage",
+      "intro": "雨雾里隐约立着民国年间的酒旗与木牌坊。走近了是废墟,退远了又是热闹的旧集镇——古井方向有什么东西正在把过去的景象投射出来。",
+      "pressure_delta": 9,
+      "node_clues": {
+        "town_well": [
+          "水面反光是第三只眼的媒介,绝对不能探头看井;用油灯可以压住水影。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "third_eye": {
+          "attack_multiplier": 1.2
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "town_clinic_note",
+      "title": "卫生所的湿病历",
+      "text": [
+        "荒废卫生所的问诊桌上摊着一本半湿的值班日志,最后一页用红笔潦草地圈着两行字:「别淋雨、别照水。」旁边还搁着一盏剩半壶油的旧油灯。"
+      ],
+      "options": [
+        {
+          "id": "take_note",
+          "label": "收起红笔日志页,记下前人留下的保命铁律",
+          "text": "你将两行警告与镇子地形核对了一遍,雨巷与古井两处凶险的关窍顿时清晰了许多。",
+          "grant_clue": true,
+          "san_delta": -2
+        },
+        {
+          "id": "check_ward",
+          "label": "掀开里间病床的帘子确认有没有伤员",
+          "text": "病床上没人,只有一套吸饱雨水的旧衣服平铺成人的形状,领口正对着你的脸。你立刻放下帘子后退。",
+          "san_delta": -6,
+          "pressure_delta": 5
+        }
+      ]
+    }
+  ]
 }

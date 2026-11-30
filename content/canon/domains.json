@@ -69,7 +69,71 @@
       "ghost_candle"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "mall_open_lights",
+        "name": "商场「正常营业」",
+        "weight": 1,
+        "intro": "卷帘门全部升起，扶梯在运转，广播里放着促销广告——深夜的商场营业得理直气壮。所有「正常」都在提醒你：这里已经不是现实。",
+        "flag": "mall_lights_on",
+        "pressure_delta": 5,
+        "node_clues": {
+          "mall_atrium": [
+            "扶梯在无人乘坐的情况下持续运转，方向全部朝上——商场的「客流」只进不出。"
+          ]
+        }
+      },
+      {
+        "id": "mall_blackout",
+        "name": "全楼断电",
+        "weight": 1,
+        "intro": "整座商场陷入黑暗，只有中庭的方向浮着一点微弱的、不属于任何电源的光。假模特的轮廓在黑暗里格外清晰。",
+        "flag": "mall_blackout",
+        "pressure_delta": 8,
+        "node_clues": {
+          "mall_atrium": [
+            "断电后假模特的轮廓反而更清晰——它们自带一层不反光的「亮」。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "head_swapper": {
+            "attack_multiplier": 1.15
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "mall_mannequin_wave",
+        "title": "中庭的鞠躬",
+        "text": [
+          "你们经过中庭时，所有假模特同时停住了原本的姿势。",
+          "然后，它们整齐地、朝你们的方向，微微鞠了一躬。"
+        ],
+        "options": [
+          {
+            "id": "bow_back",
+            "label": "同样鞠躬回礼，维持「对等」",
+            "text": "你回了一躬。假模特们恢复原状，像什么都没发生。礼数对它有用——但你的后背出了汗。",
+            "san_delta": -3
+          },
+          {
+            "id": "ignore",
+            "label": "装作没看见，径直走过去",
+            "text": "你们径直走过。鞠躬的假模特保持着弯腰的姿势，直到你们拐过走廊——身后传来一片木质关节归位的轻响。",
+            "pressure_delta": 6
+          },
+          {
+            "id": "count",
+            "label": "趁鞠躬时清点假模特数量",
+            "text": "鞠躬的模特是十七个。你数完再抬头，第十八个站在了队尾——它穿着你的外套。",
+            "san_delta": -6,
+            "grant_clue": true
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "huanggang_village",
@@ -178,7 +242,70 @@
     "hard_extra": [
       "village_coffin"
     ],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "village_wake",
+        "name": "「全村都醒着」",
+        "weight": 1,
+        "intro": "入夜的黄岗村家家亮灯、炊烟不断。可你数了两遍——每一户的窗后，站的都是同一张脸。",
+        "flag": "village_synchronized",
+        "pressure_delta": 6,
+        "node_clues": {
+          "village_road": [
+            "家家亮灯，但每一户窗后都是同一张脸——村子的「人」被统一成了一个人。"
+          ]
+        }
+      },
+      {
+        "id": "village_empty",
+        "name": "空村",
+        "weight": 1,
+        "intro": "黄岗村空了。桌上的饭菜还温着，灶里的柴还燃着，人全都不见了。只有村中心的「和」字黄纸，比记忆里又新了一层。",
+        "flag": "village_empty",
+        "pressure_delta": 10,
+        "node_clues": {
+          "village_house": [
+            "饭是温的，人是空的——整个村子刚刚被「点名」过，被点走的人不会留下挣扎的痕迹。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "sick_ghost": {
+            "attack_multiplier": 1.2
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "village_dinner",
+        "title": "被摆好的晚饭",
+        "text": [
+          "老屋的桌上摆着四副碗筷，饭菜冒着热气——数量和你们一行人分毫不差。"
+        ],
+        "options": [
+          {
+            "id": "sit",
+            "label": "入座吃完这顿饭，做足「客人」的样子",
+            "text": "你们安静地吃完。碗筷收进灶房的一瞬，里间的咳嗽声轻了半分——礼数周全的客人，暂时不被点名。",
+            "san_delta": 4
+          },
+          {
+            "id": "leave_table",
+            "label": "一筷子不动，退出老屋",
+            "text": "你们退出老屋。身后的碗筷声很轻，但确实响了一声——像有谁替你们把椅子推了回去。",
+            "pressure_delta": 6
+          },
+          {
+            "id": "inspect_bowls",
+            "label": "检查碗底，找主家的记号",
+            "text": "四只碗底各刻一个字，连起来是一句：「人齐则和，人散则起」。",
+            "san_delta": -4,
+            "grant_clue": true
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "hungry_ghost_city",
@@ -277,7 +404,194 @@
     "hard_extra": [
       "city_baby"
     ],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "city_stage_sight",
+        "name": "第一阶段·「看见」",
+        "weight": 1,
+        "flag": "city_phase_sight",
+        "intro": "封锁区里静得反常。所有建筑的窗户都黑洞洞的——没有一个窗口「看」你。这反而是最坏的信号：它在等你看它。",
+        "pressure_delta": 5,
+        "node_clues": {
+          "city_street": [
+            "所有窗户都避开了你的视线方向——被「看见」即死的第一阶段，整个街区都在替它完成「对视」。"
+          ]
+        },
+        "puzzle_overrides": {
+          "hungry_ghost": {
+            "text": [
+              "长街的尽头立着一个小小的、婴儿大小的剪影。它一动不动，只有「朝向」在变——始终正对着你。"
+            ],
+            "exits": [
+              {
+                "id": "hg_e1_stage1",
+                "label": "背过身、全程不看它，侧身撤离",
+                "need_clues": 1,
+                "san_cost": 6,
+                "lines": [
+                  "你把视线钉在地面，全程没有给它一次「对视」。剪影的朝向追着你转了半圈，然后慢慢淡成一堵普通的墙。"
+                ]
+              },
+              {
+                "id": "hg_e2_stage1",
+                "label": "点燃鬼烛，烛光内闭眼等待",
+                "need_clues": 2,
+                "san_cost": 6,
+                "items": [
+                  "ghost_candle"
+                ],
+                "lines": [
+                  "烛光范围内，你闭上眼数到一百。再睁眼时，剪影已经退出了烛光的边界——「看见」没有成立过。"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "city_stage_touch",
+        "name": "第二阶段·「触碰」",
+        "weight": 1,
+        "flag": "city_phase_touch",
+        "intro": "封锁区的空气变得「黏」。裸露的皮肤上有轻微的、被抚过的错觉——它的触觉阶段已经启动，这一局，任何直接接触都是死刑。",
+        "pressure_delta": 9,
+        "node_clues": {
+          "city_hospital": [
+            "病床上的死者皮肤全部青紫，压痕是一枚一枚清晰的「手印」——第二阶段：触碰即死，皮肤接触就是判决。"
+          ]
+        },
+        "puzzle_overrides": {
+          "hungry_ghost": {
+            "text": [
+              "长街上散落着杂物，每一件的轮廓都发虚。你的手背擦过栏杆的一瞬，栏杆上的锈——移动了。"
+            ],
+            "traps": [
+              {
+                "id": "hg_t1_touch",
+                "label": "拨开挡路的杂物开路",
+                "death_text": "你的指尖碰到了发虚的轮廓。触碰即成立——麻痹从指尖爬向心口，你看着自己的手变成青紫色。"
+              },
+              {
+                "id": "hg_t2_touch",
+                "label": "徒手攀过封锁栅栏",
+                "death_text": "手掌扣上铁栏的一瞬，栏杆冷得像冰。等你想松手时，掌心已经留下了五枚不是你的指印。"
+              }
+            ],
+            "exits": [
+              {
+                "id": "hg_e1_touch",
+                "label": "裹紧衣物、戴手套，隔层撤离",
+                "need_clues": 2,
+                "san_cost": 9,
+                "lines": [
+                  "你把每一寸皮肤包进衣物，隔着两层布挪出封锁线。发虚的轮廓在布料外反复「试触」，一次也没有成立。"
+                ]
+              },
+              {
+                "id": "hg_e2_touch",
+                "label": "鬼烛开路，烛光内不接触任何实物",
+                "need_clues": 3,
+                "san_cost": 7,
+                "items": [
+                  "ghost_candle"
+                ],
+                "lines": [
+                  "烛光替你「推开」了一条无形的通道。你在光圈内悬浮般走过长街，没有任何东西碰到你——包括空气。"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "city_stage_sound",
+        "name": "第三阶段·「听见」",
+        "weight": 1,
+        "flag": "city_phase_sound",
+        "intro": "封锁区里所有的声音都消失了——不是安静，是「声音被收走」。开口说话的人，会成为唯一的声音。唯一被听见的。",
+        "pressure_delta": 12,
+        "node_clues": {
+          "city_square": [
+            "广场上散落的手机都在通话界面，却没有一台出声——声音被统一收走了，只留给出声的那个人。"
+          ]
+        },
+        "puzzle_overrides": {
+          "hungry_ghost": {
+            "text": [
+              "浓雾的中心广场，雾里所有声音都被吸走了。你能听见自己的心跳被放大——不，是被「播放」。"
+            ],
+            "traps": [
+              {
+                "id": "hg_t1_sound",
+                "label": "呼喊队友的位置",
+                "death_text": "你的喊声成了整个广场唯一的声音。雾合拢的速度比声音传播更快——它第一个听见了你。"
+              },
+              {
+                "id": "hg_t2_sound",
+                "label": "用手机外放声音探路",
+                "death_text": "外放的铃声响起的一瞬，雾从四面八方朝声源收拢。你握着手机的手，和手机一起沉进了雾里。"
+              }
+            ],
+            "exits": [
+              {
+                "id": "hg_e1_sound",
+                "label": "全程哑语，手势沟通，无声撤离",
+                "need_clues": 2,
+                "san_cost": 10,
+                "lines": [
+                  "你们全程手势交流，连呼吸都压成气音。它「听」了一整晚，只听见一片被收走声音的雾。"
+                ]
+              },
+              {
+                "id": "hg_e2_sound",
+                "label": "红纸封口、塞耳，双保险撤出",
+                "need_clues": 3,
+                "san_cost": 8,
+                "items": [
+                  "red_paper"
+                ],
+                "lines": [
+                  "红纸封住口耳。你们像三尊蜡像一样移出广场——它收集的声音里，没有你们。"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "city_survivor",
+        "title": "封锁线里的幸存者",
+        "text": [
+          "封锁区的一处窗后，有个女孩在朝你们打手势——她指指自己的耳朵，又摇摇头，然后指了指你们。"
+        ],
+        "options": [
+          {
+            "id": "rescue",
+            "label": "接应她，一起撤离",
+            "text": "她翻出窗沿轻得像纸片。全程她没有出一个声——这是个懂得规矩的幸存者。她塞给你一张写着观察记录的纸条。",
+            "san_delta": 5,
+            "grant_clue": true
+          },
+          {
+            "id": "distrust",
+            "label": "警惕不动——「幸存者」也可能是饵",
+            "text": "你们没有靠近。女孩的手势停了，慢慢退回黑暗里。走出两条街后，那个窗口的位置亮起了一盏不属于任何电源的灯。",
+            "pressure_delta": 8,
+            "san_delta": -4
+          },
+          {
+            "id": "observe_first",
+            "label": "远远观察她的行为细节再决定",
+            "text": "她三次试图开口，三次把话咽回去——喉咙上有陈年的勒痕。她是真的懂「不能出声」的人。",
+            "grant_clue": true,
+            "san_delta": -2
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "ghost_bus",
@@ -367,7 +681,70 @@
       "red_paper"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "bus_full_house",
+        "name": "满座夜行",
+        "weight": 1,
+        "flag": "bus_full",
+        "intro": "35 个座位座无虚席——每一位「乘客」都目视前方，姿势一致，随着车身轻轻摇晃。车门在你们上车后立刻关闭。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "bus_cabin": [
+            "35 个座位座无虚席，所有乘客的姿势随车身同步摇晃——「多一个人，多一份风险」，你上车的那一刻就占了第 36 位。"
+          ]
+        }
+      },
+      {
+        "id": "bus_stall_risk",
+        "name": "引擎异响",
+        "weight": 1,
+        "flag": "bus_stalling",
+        "intro": "引擎声里混着不规则的空转。每一次空转，车厢里的温度就降半度——这辆车离熄火越来越近。熄火是唯一的下车窗口，也是最凶险的时刻。",
+        "pressure_delta": 9,
+        "node_clues": {
+          "bus_rear": [
+            "引擎的空转间隔在缩短——熄火临近。熄火后车门会开，车上的人与鬼必须下车，一个都留不得。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "crying_grave": {
+            "attack_multiplier": 1.2
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "bus_fare",
+        "title": "无人售票箱",
+        "text": [
+          "上车的瞬间，无人售票箱自己亮了。投币口上方浮出一行字：「本次行程，一人一命。」"
+        ],
+        "options": [
+          {
+            "id": "pay_money",
+            "label": "投进随身的鬼钱",
+            "text": "鬼钱落进箱底，清脆一响。字熄了——它认这种钱。这一程，你的「座位」是买来的。",
+            "item_cost": "ghost_money"
+          },
+          {
+            "id": "pay_finger",
+            "label": "犹豫的瞬间，指尖被投币口咬了一口",
+            "text": "你还没决定，投币口先动了——一枚血珠落进箱底，字熄了。它先斩后奏，你为这一程付了定金。",
+            "san_delta": -6,
+            "hp_delta": -8
+          },
+          {
+            "id": "refuse",
+            "label": "不投，赌它不敢当众动手",
+            "text": "你缩回手。字没熄，但也没追。你注意到——没有投币的那个座位，比别的座位更凉。",
+            "pressure_delta": 7
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "kaisa_hotel",
@@ -465,7 +842,71 @@
     "hard_extra": [
       "hotel_news"
     ],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "hotel_footprints",
+        "name": "湿脚印巡逻",
+        "weight": 1,
+        "flag": "hotel_footprints",
+        "intro": "酒店大堂到电梯间一路都是湿脚印。前台的服务生目光笔直，谁也没看——脚印的主人正在楼上某一层，一步一步地走。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "hotel_corridor": [
+            "湿脚印从电梯口延伸进走廊深处，步距极宽、赤足——踩中它踩过的脚印就是被选中。"
+          ]
+        }
+      },
+      {
+        "id": "hotel_newspaper_stack",
+        "name": "报纸满房",
+        "weight": 1,
+        "flag": "hotel_newspapers",
+        "intro": "每一间客房的门缝下都塞着一份当天的报纸。这份报纸，三年前就停刊了。所有房间的电视都开着雪花屏。",
+        "pressure_delta": 8,
+        "node_clues": {
+          "hotel_room": [
+            "每间房的门缝都塞着「今天」的停刊报纸——读得越认真，记忆被改得越深。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "ghost_newspaper": {
+            "attack_multiplier": 1.15
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "hotel_front_desk",
+        "title": "前台的黑名单",
+        "text": [
+          "前台立着一本翻开的登记簿。最新一栏的墨迹未干——登记人姓名的位置，空着，等你落笔。"
+        ],
+        "options": [
+          {
+            "id": "sign_fake",
+            "label": "签一个假名字",
+            "text": "你随手编的名字落在纸上。墨迹瞬间沉进纸里，消失不见。假名字被「收下」了——但登记簿自己翻到了下一页，还在等。",
+            "san_delta": -4
+          },
+          {
+            "id": "sign_true",
+            "label": "一笔一划签下真名",
+            "text": "真名落笔的瞬间，整本登记簿合上了。前台的灯暗了一半——名字被记住的客人，这家酒店不急着动手，它会「送」你到该去的那一层。",
+            "pressure_delta": 6,
+            "grant_clue": true
+          },
+          {
+            "id": "flip_register",
+            "label": "先翻看前一页都登记了谁",
+            "text": "前一页密密麻麻全是名字，每个名字后面都注着房号。你认出其中一个——今天在大堂见过的那位住客。他的房号，是报纸头版照片里那一间。",
+            "grant_clue": true,
+            "san_delta": -5
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "training_base",
@@ -562,7 +1003,71 @@
       "gold_box"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "base_intact",
+        "name": "「一切正常」的基地",
+        "weight": 1,
+        "flag": "base_intact",
+        "intro": "培训基地灯火通明，早操的哨声按时响起。队列、口号、熄灯号——一样不缺。只是整个队列走正步的时候，没有一个人的影子在动。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "base_dorm": [
+            "早操队列步伐整齐，但所有队员的影子都停在原地——被「收编」的人，身体还在按程序运转。"
+          ]
+        }
+      },
+      {
+        "id": "base_wiped",
+        "name": "团灭现场",
+        "weight": 1,
+        "flag": "base_wiped",
+        "intro": "基地是空的。训练大厅的白灰圈还画在地上，圈内的站位空无一人。地下方向传来棺盖摩擦的、瓷器般的声音。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "base_underground": [
+            "白灰同心圆记录着历次「数量判定」——区域内鬼少于三，判定即成立。地下的声音，来自判定成立之后。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "ghost_official": {
+            "attack_multiplier": 1.25
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "base_roster",
+        "title": "点名册",
+        "text": [
+          "训练大厅的讲台上摊着点名册。名册的最后一行写着今天的日期——后面的空格里，工整地印着三个问号。"
+        ],
+        "options": [
+          {
+            "id": "answer_here",
+            "label": "立正，替他们答一声「到」",
+            "text": "你答了一声到。空棺方向的青黑色停顿了一拍——「应名」的人被记进了册子，但也被默认为「在场」。在场，就要凑数。",
+            "san_delta": -6,
+            "grant_clue": true
+          },
+          {
+            "id": "close_roster",
+            "label": "合上点名册，退出大厅",
+            "text": "你合上名册退出大厅。身后传来轻轻的一声——点名册自己翻开了。它还在等下一声「到」。",
+            "pressure_delta": 6
+          },
+          {
+            "id": "add_names",
+            "label": "把三只驭鬼的名字补进空格",
+            "text": "你们把驭鬼的名字写进问号格。名册「认」了这三个名字——鬼的数量，被你们亲手补齐到了安全线。",
+            "san_delta": 5,
+            "grant_clue": true
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "art_gallery",
@@ -639,7 +1144,71 @@
       "ghost_camera"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "gallery_open",
+        "name": "「闭馆日」的开放",
+        "weight": 1,
+        "flag": "gallery_open_day",
+        "intro": "艺术馆今天闭馆,但大门为你敞开。所有的画框都罩着灰布——偏偏你要找的那几幅,罩布是新的。",
+        "pressure_delta": 5,
+        "node_clues": {
+          "gallery_hall": [
+            "闭馆日的灰布罩得严严实实,唯独几幅的罩布是新换的——有人替它做了清洁,或者说,替它做了「展示」。"
+          ]
+        }
+      },
+      {
+        "id": "gallery_third_floor",
+        "name": "多出来的三楼",
+        "weight": 1,
+        "flag": "gallery_third_floor",
+        "intro": "导览图上只有两层,电梯的楼层键却有「3」。三楼的展厅没有编号,展出的每一幅画,画的内容都是——你进门时的样子。",
+        "pressure_delta": 9,
+        "node_clues": {
+          "gallery_storage": [
+            "电梯楼层键多出一个「3」,三楼展出的全是「你进门时的样子」——它在作画,画的是每一个看过它的人。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "ghost_painting": {
+            "attack_multiplier": 1.2
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "gallery_ticket",
+        "title": "无人检票口",
+        "text": [
+          "检票口的闸机自己亮了绿灯。检票台上放着一张手写的参观须知:「请勿回顾,请勿留念,请勿闭眼超过十秒。」"
+        ],
+        "options": [
+          {
+            "id": "follow_rules",
+            "label": "照着须知做,低眉顺目地进场",
+            "text": "你全程不看任何画的细节、不拍照、眨眼控制在一秒内。须知是懂行的人写的——照做的人,平安走过整个主展厅。",
+            "san_delta": 4
+          },
+          {
+            "id": "violate_photo",
+            "label": "偏偏拍一张全景,留个证据",
+            "text": "快门响的一瞬,取景框里所有画的角度都变了——它们集体朝向了镜头。你删照片的手指,比快门慢了半拍。",
+            "san_delta": -6,
+            "grant_clue": true
+          },
+          {
+            "id": "read_rules_again",
+            "label": "把须知逐字再看一遍,找潜台词",
+            "text": "须知背面还有一行小字:「以上做不到的,请从藏品库方向离开——那边挂的是镜子,不是画。」",
+            "grant_clue": true,
+            "san_delta": -2
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "post_office",
@@ -725,7 +1294,72 @@
       "yellow_paper"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "post_daytime",
+        "name": "白天的邮局",
+        "weight": 1,
+        "flag": "post_day",
+        "intro": "邮局的卷帘门升起,日光正常地照进大厅。柜台后的「职员」在盖戳,动作一丝不苟——但每一封信的收件地址,都是三天前就死了的人。",
+        "pressure_delta": 5,
+        "node_clues": {
+          "post_lobby": [
+            "白天的邮局业务照常,但每一封信的收件人都已死亡——「白天相对安全」,因为白天只处理死人的信。"
+          ]
+        }
+      },
+      {
+        "id": "post_overtime",
+        "name": "加班夜",
+        "weight": 1,
+        "flag": "post_overtime",
+        "intro": "整栋邮局的灯全灭着,唯独五楼还有一盏亮。挂钟停在 6:13——今天熄灯晚了十三分钟,晚的每一分钟,都是拿人命抵的。",
+        "pressure_delta": 9,
+        "node_clues": {
+          "post_room": [
+            "挂钟停在 6:13,五楼仅剩一盏灯——熄灯每晚十三分钟,五楼就多一间空房。那盏灯下面,「名额」只剩一个。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "post_office": {
+            "attack_multiplier": 1.2
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "post_door_letter",
+        "title": "门缝里的加急件",
+        "text": [
+          "房门下沿的缝隙里,一封新的信正在往里挤。信封上烫着「加急」二字——而它的重量,明显比信纸该有的重。"
+        ],
+        "options": [
+          {
+            "id": "accept",
+            "label": "接下加急件,换取本晚豁免",
+            "text": "你抽出信的瞬间,信封轻了一半——分量是「押金」。加急件附带一行小字:持此信者,今晚免巡。",
+            "san_delta": 5,
+            "grant_clue": true
+          },
+          {
+            "id": "burn",
+            "label": "直接点火烧掉它",
+            "text": "火苗舔上信封的一瞬,整层楼的灯闪了一下。信烧完了,但你听见楼下游荡的脚步,多了一双。",
+            "pressure_delta": 8,
+            "san_delta": -4
+          },
+          {
+            "id": "weigh",
+            "label": "先掂分量,判断里面是什么",
+            "text": "你隔着信封捏了捏——里面不是纸,是一枚牙。收件地址栏的字迹,是活人的。",
+            "san_delta": -5,
+            "grant_clue": true
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "wang_mansion",
@@ -810,7 +1444,71 @@
     "hard_extra": [
       "mansion_ancestor"
     ],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "mansion_family_present",
+        "name": "守灵夜",
+        "weight": 1,
+        "flag": "mansion_mourning",
+        "intro": "古宅正办着丧事,白幡挂满了门楣。可你问遍全村——王家最近没有任何人过世。灵堂里的「遗像」,是空白的。",
+        "pressure_delta": 7,
+        "node_clues": {
+          "mansion_hall": [
+            "全村无人过世,灵堂却在办事——白事是给「下一个」预备的。灵堂中央的遗像是空白的,照片框里只有一层雾。"
+          ]
+        }
+      },
+      {
+        "id": "mansion_fifth_generation",
+        "name": "四代将临",
+        "weight": 1,
+        "flag": "mansion_fifth_gen",
+        "intro": "古宅的每面墙都挂满了全家福,一代一张。最新的那张里,一个婴儿的襁褓被空了出来——王家的第四代快出生了,古宅在等。",
+        "pressure_delta": 9,
+        "node_clues": {
+          "mansion_shrine": [
+            "墙上四张全家福,最新的那张里襁褓空着——王家四代将临,守护的强度和「外敌处置」的烈度,都会翻倍。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "wang_ancestor": {
+            "attack_multiplier": 1.2
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "mansion_photo_offer",
+        "title": "递到手边的相机",
+        "text": [
+          "灵堂的守夜人不知何时站在你身边,递来一台老相机:「规矩是,客人走前,要跟主家合张影。」"
+        ],
+        "options": [
+          {
+            "id": "join_photo",
+            "label": "接过相机,拍一张「全家福」",
+            "text": "快门响的一瞬,你看见取景框里四道阴影站到了你身后。照片吐出来——五个人的合影,你站在最边上的位置,身后那位的手,搭在你肩上。",
+            "san_delta": -7,
+            "grant_clue": true
+          },
+          {
+            "id": "decline",
+            "label": "婉拒:「不敢高攀。」",
+            "text": "守夜人看了你一眼,收回了相机。「懂规矩。」他退回阴影里。灵堂的白幡,轻轻晃了一下,像是松了口气。",
+            "san_delta": 3
+          },
+          {
+            "id": "counter_offer",
+            "label": "反问:「主家在哪一位过世?」",
+            "text": "守夜人沉默了很久,指了指空白的遗像:「还没定。今晚走的,算谁的名额。」",
+            "san_delta": -5,
+            "grant_clue": true
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "ghost_lake",
@@ -911,7 +1609,66 @@
       "black_umbrella"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "lake_flood_city",
+        "name": "湖水进城",
+        "weight": 1,
+        "flag": "lake_flooding",
+        "intro": "中州市半座城泡在水里。水是静止的,街上的车顶、店铺招牌,全都纹丝不动地「停」在水面下。水里没有一条鱼。",
+        "pressure_delta": 8,
+        "node_clues": {
+          "lake_shore": [
+            "半城被静止的水淹没,水下没有一条鱼——湖水漫过现实,泡在水里的东西,全都成了鬼域的一部分。"
+          ]
+        }
+      },
+      {
+        "id": "lake_low_water",
+        "name": "枯水期",
+        "weight": 1,
+        "flag": "lake_dry",
+        "intro": "鬼湖退到了历史最低水位。湖床露出来——湖底沉着的东西密密麻麻,全是「站着的」。渡口的黑船,搁浅了。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "lake_ferry": [
+            "枯水期湖床露出,沉尸全都「站着」——水位越低,湖底的密度越高。渡船搁浅,意味着这一局没有交易可做。"
+          ]
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "lake_money_find",
+        "title": "水底的鬼钱",
+        "text": [
+          "齐踝的积水里,一枚纸钱贴在你的鞋面上,不沉不漂。纸钱的墨迹是新的——像是刚刚才印出来。"
+        ],
+        "options": [
+          {
+            "id": "take",
+            "label": "捡起来——渡口用得上",
+            "text": "纸钱入手冰凉。你把它贴身收好——在太平古镇,一张鬼钱就是一条命的「渡资」。",
+            "item_gain": "ghost_money",
+            "san_delta": -3
+          },
+          {
+            "id": "leave",
+            "label": "不碰,绕开走",
+            "text": "你绕开了纸钱。走出两步,身后的水响了一声——像是有什么东西收回了递出去的手。",
+            "pressure_delta": 5
+          },
+          {
+            "id": "check_owner",
+            "label": "翻看纸钱的另一面",
+            "text": "纸钱背面印着一行小字:「凭此钱者,可渡一次。不可找零,不可代人。」",
+            "grant_clue": true,
+            "san_delta": -2
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "room_301",
@@ -1012,7 +1769,71 @@
       "gold_box"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "room_time_lag",
+        "name": "慢钟错位",
+        "weight": 1,
+        "flag": "room_slow_clock",
+        "intro": "老旧居民楼的声控灯坏了一半。还没走到三楼,你就听见 301 室里传来缓慢而沉重的挂钟摆动声——屋里的一分钟,抵得上外面的十分钟。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "room_door": [
+            "门缝里漏出的钟声极慢:屋里时间异常,拖延会让媒介连线越缠越死。"
+          ]
+        }
+      },
+      {
+        "id": "room_reverse_invasion",
+        "name": "媒介外溢",
+        "weight": 1,
+        "flag": "room_medium_leak",
+        "intro": "楼道墙壁上贴满了褪色的寻人报纸,每一张都在往下渗着陈年湿气。301 室里的东西已经开始顺着媒介往楼道外探头了。",
+        "pressure_delta": 9,
+        "node_clues": {
+          "room_living": [
+            "茶几上的旧照片背面全被涂黑了——有人曾试图切断这里的诅咒媒介,鬼剪刀是对付连线的唯一利器。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "room_301": {
+            "attack_multiplier": 1.2
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "room_peephole",
+        "title": "猫眼里的倒影",
+        "text": [
+          "站在 301 室门前时,防盗门上的老式玻璃猫眼忽然暗了一下——像是屋里有什么人正贴着门板往外看你。"
+        ],
+        "options": [
+          {
+            "id": "cover_peephole",
+            "label": "撕一角胶布糊住猫眼,隔断视线媒介",
+            "text": "猫眼被封死的瞬间,门板内侧传来指甲轻轻刮过铁皮的一声响,随即退回了客厅深处。",
+            "san_delta": 3,
+            "grant_clue": true
+          },
+          {
+            "id": "peek_in",
+            "label": "凑上去从猫眼往屋里看一眼",
+            "text": "猫眼里没有客厅,只有一只布满血丝的眼睛与你隔着半寸玻璃紧贴在一起。你猛地后仰,冷汗浸透后背。",
+            "san_delta": -7,
+            "grant_clue": true
+          },
+          {
+            "id": "step_aside",
+            "label": "侧身站到门框死角,避开正门朝向",
+            "text": "你让开正门正面。猫眼里的阴影停了几秒,没有追出来,但楼道里的阴冷重了一分。",
+            "pressure_delta": 5
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "baishui_town",
@@ -1109,7 +1930,65 @@
       "oil_lamp"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "town_downpour",
+        "name": "连绵鬼雨",
+        "weight": 1,
+        "flag": "baishui_rain_heavy",
+        "intro": "白水镇的雨比档案记载的更大。镇口封锁线已经被雨水泡烂,整座小镇浸在一片灰白的水雾里,分不清是现代还是几十年前。",
+        "pressure_delta": 7,
+        "node_clues": {
+          "town_rain": [
+            "雨水落石无声,淋雨者皆化鬼奴——唯有屋檐干线与黑色雨伞能隔开这片雨幕鬼域。"
+          ]
+        }
+      },
+      {
+        "id": "town_mirage",
+        "name": "民国残影",
+        "weight": 1,
+        "flag": "baishui_mirage",
+        "intro": "雨雾里隐约立着民国年间的酒旗与木牌坊。走近了是废墟,退远了又是热闹的旧集镇——古井方向有什么东西正在把过去的景象投射出来。",
+        "pressure_delta": 9,
+        "node_clues": {
+          "town_well": [
+            "水面反光是第三只眼的媒介,绝对不能探头看井;用油灯可以压住水影。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "third_eye": {
+            "attack_multiplier": 1.2
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "town_clinic_note",
+        "title": "卫生所的湿病历",
+        "text": [
+          "荒废卫生所的问诊桌上摊着一本半湿的值班日志,最后一页用红笔潦草地圈着两行字:「别淋雨、别照水。」旁边还搁着一盏剩半壶油的旧油灯。"
+        ],
+        "options": [
+          {
+            "id": "take_note",
+            "label": "收起红笔日志页,记下前人留下的保命铁律",
+            "text": "你将两行警告与镇子地形核对了一遍,雨巷与古井两处凶险的关窍顿时清晰了许多。",
+            "grant_clue": true,
+            "san_delta": -2
+          },
+          {
+            "id": "check_ward",
+            "label": "掀开里间病床的帘子确认有没有伤员",
+            "text": "病床上没人,只有一套吸饱雨水的旧衣服平铺成人的形状,领口正对着你的脸。你立刻放下帘子后退。",
+            "san_delta": -6,
+            "pressure_delta": 5
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "captain_ship",
@@ -1210,7 +2089,72 @@
       "gold_box"
     ],
     "hard_extra": [],
-    "ending": ""
+    "ending": "",
+    "variants": [
+      {
+        "id": "ship_passengers_gone",
+        "name": "空客之航",
+        "weight": 1,
+        "flag": "ship_empty_seats",
+        "intro": "35 个客舱座位整整齐齐,一个「人」都没有。但每个座位上都摆着一套叠好的、还带着体温的衣物。",
+        "pressure_delta": 7,
+        "node_clues": {
+          "ship_cabin": [
+            "35 个空座位各摆一套带体温的衣物——乘客没有离船,是被「收」进了船的一部分。座位数固定,多一个人就多一份风险。"
+          ]
+        }
+      },
+      {
+        "id": "ship_wheel_turning",
+        "name": "自主航行",
+        "weight": 1,
+        "flag": "ship_self_sailing",
+        "intro": "无人掌舵的舵轮自己在缓缓转动,转速精确而规律。航海图上的航线正在延伸向一个不存在于任何海图上的坐标。",
+        "pressure_delta": 10,
+        "node_clues": {
+          "ship_wheel": [
+            "舵轮在无人掌控下规律转动,航线指向海图外的坐标——船的「目的地」不是港口,是它自己定义的终点。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "captain": {
+            "attack_multiplier": 1.25
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "ship_logbook",
+        "title": "航海日志的最后一页",
+        "text": [
+          "舵室角落钉着一本泡胀的航海日志。最后一页的字迹被水泡开,只剩三行能辨认:「靠岸的不是船,是愿望。」「舵认手,手认舵。」最后一行是一串数字——像时间。"
+        ],
+        "options": [
+          {
+            "id": "read_log",
+            "label": "逐字辨认,记下这三行残句",
+            "text": "你把残句抄录下来。对照舵轮与救生艇的位置,「引擎空转间隙」的逃生关窍豁然开朗。",
+            "grant_clue": true,
+            "san_delta": -3
+          },
+          {
+            "id": "tear_time",
+            "label": "撕下那串数字,与怀表对时间",
+            "text": "数字是熄火的倒计时。你对完表——离下一次引擎空转,还剩四分钟。足够冷静的人,能等到救生艇解锁。",
+            "grant_clue": true,
+            "san_delta": 3
+          },
+          {
+            "id": "ignore_log",
+            "label": "合上日志,不沾船上的任何文书",
+            "text": "你的手停在封皮上方又收了回来——这艘船上的每一样「物」都可能是规矩的一部分。不碰,最稳。",
+            "san_delta": -2,
+            "pressure_delta": 4
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "finale",
@@ -1289,7 +2233,72 @@
       "master_chair"
     ],
     "hard_extra": [],
-    "ending": "你以自身为资粮，把一切都交给了鬼童。\n灵异时代在你手里被短暂终结，六十年后，会有人再喊出你的名字。\n【结局·第四种存在】达成。"
+    "ending": "你以自身为资粮，把一切都交给了鬼童。\n灵异时代在你手里被短暂终结，六十年后，会有人再喊出你的名字。\n【结局·第四种存在】达成。",
+    "variants": [
+      {
+        "id": "final_awakening",
+        "name": "呼吸渐强",
+        "weight": 1,
+        "flag": "final_breathing",
+        "intro": "黄金雕像的呼吸比档案记录的更深。每一年,它都醒得更彻底一点——六十年后的灵异复苏,正在提前。",
+        "pressure_delta": 8,
+        "node_clues": {
+          "final_statue": [
+            "雕像内部有呼吸起伏,且逐年变强——它遵守命令的封存,但复苏在提前。绝不能唤醒它。"
+          ]
+        }
+      },
+      {
+        "id": "final_gate_crack",
+        "name": "闸门将启",
+        "weight": 1,
+        "flag": "final_gate_instable",
+        "intro": "阴阳路的闸门在微微震动。门缝里透出一线不属于这个世界的东西——灵异源头正在从门后推门。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "final_gate": [
+            "闸门黄金锁链在震颤,门后的力量在推门——关门需要有人留在门后永世镇守,这是守门人的代价。"
+          ]
+        },
+        "enemy_behavior_overrides": {
+          "ghost_child": {
+            "attack_multiplier": 1.3
+          }
+        }
+      }
+    ],
+    "situations": [
+      {
+        "id": "final_choice",
+        "title": "最后的抉择",
+        "text": [
+          "阴阳路闸门前,一盏油灯下压着两张纸条。一张写着「关门」,一张写着「归位」。灯芯,只剩最后一截。"
+        ],
+        "options": [
+          {
+            "id": "close_gate",
+            "label": "拿起「关门」——亲手终结,永世镇守",
+            "text": "你选择握住锁链。身后世界的喧嚣渐渐远去——灵异时代在这一刻终结,而你的名字,只留在门这一侧。",
+            "san_delta": -10,
+            "grant_clue": true
+          },
+          {
+            "id": "restore_statue",
+            "label": "拿起「归位」——封存底牌,做巡守者",
+            "text": "你把两张纸条都收进怀里,转身走向雕像。灵异时代落幕——但有人要替所有人,看守最后的底牌。",
+            "san_delta": -6,
+            "grant_clue": true
+          },
+          {
+            "id": "both_read",
+            "label": "先看完两张纸条的全文,再决定",
+            "text": "纸条背面各有一行小字:「关门者,众生忘其名。」「归位者,众生记其责。」——无论哪条路,代价都写得很清楚。",
+            "grant_clue": true,
+            "san_delta": -4
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "faction_archive",
@@ -1364,7 +2373,33 @@
       "ghost_camera"
     ],
     "hard_extra": [],
-    "ending": "你读完了总部封存的全部代号。有些格子，永远是空的。"
+    "ending": "你读完了总部封存的全部代号。有些格子，永远是空的。",
+    "variants": [
+      {
+        "id": "faction_archive_v1",
+        "name": "封存异动",
+        "weight": 2,
+        "intro": "地下档案室的温控灯忽明忽暗,001 号与 002 号封存柜同时传出轻微的叩击声。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "archive_vault": [
+            "知道档案的人死了档案就会永久封存——处理封存物切忌徒手触碰,黄金与距离是铁律。"
+          ]
+        }
+      },
+      {
+        "id": "faction_archive_v2",
+        "name": "封存异动·高压失控",
+        "weight": 1,
+        "intro": "地下档案室的温控灯忽明忽暗,001 号与 002 号封存柜同时传出轻微的叩击声。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "archive_vault": [
+            "知道档案的人死了档案就会永久封存——处理封存物切忌徒手触碰,黄金与距离是铁律。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_city_bureau",
@@ -1439,7 +2474,33 @@
       "red_paper"
     ],
     "hard_extra": [],
-    "ending": "你在分局档案里给自己补了一页。"
+    "ending": "你在分局档案里给自己补了一页。",
+    "variants": [
+      {
+        "id": "faction_city_bureau_v1",
+        "name": "断联夜班",
+        "weight": 2,
+        "intro": "大昌市分局的内线电话全部占线,接线席上只剩半杯没凉透的热水与一份涂改过的简报。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "bureau_archive": [
+            "拘留室里的报纸日期不对——不要阅读任何印着今天日期的停刊旧报。"
+          ]
+        }
+      },
+      {
+        "id": "faction_city_bureau_v2",
+        "name": "断联夜班·高压失控",
+        "weight": 1,
+        "intro": "大昌市分局的内线电话全部占线,接线席上只剩半杯没凉透的热水与一份涂改过的简报。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "bureau_archive": [
+            "拘留室里的报纸日期不对——不要阅读任何印着今天日期的停刊旧报。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_headquarters",
@@ -1514,7 +2575,33 @@
       "ghost_camera"
     ],
     "hard_extra": [],
-    "ending": "你从总部物品库带出了一件不该带走的东西。"
+    "ending": "你从总部物品库带出了一件不该带走的东西。",
+    "variants": [
+      {
+        "id": "faction_headquarters_v1",
+        "name": "队长会议前夕",
+        "weight": 2,
+        "intro": "大京市总部戒备森严,十二队长的席位空了三把椅子,地下物品库方向刚拉响过二级警报。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "hq_hall": [
+            "物品库里的鬼手会占掉三只鬼的名额——绝不能近身接触,用黄金盒隔绝。"
+          ]
+        }
+      },
+      {
+        "id": "faction_headquarters_v2",
+        "name": "队长会议前夕·高压失控",
+        "weight": 1,
+        "intro": "大京市总部戒备森严,十二队长的席位空了三把椅子,地下物品库方向刚拉响过二级警报。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "hq_hall": [
+            "物品库里的鬼手会占掉三只鬼的名额——绝不能近身接触,用黄金盒隔绝。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_circle",
@@ -1589,7 +2676,33 @@
       "ghost_camera"
     ],
     "hard_extra": [],
-    "ending": "朋友圈的账本落在了你手里。"
+    "ending": "朋友圈的账本落在了你手里。",
+    "variants": [
+      {
+        "id": "faction_circle_v1",
+        "name": "平安大厦酒会",
+        "weight": 2,
+        "intro": "顶层酒会的香槟塔完好无损,但落地窗映出的城市夜景和窗外真实的街道方向完全相反。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "circle_floor": [
+            "鬼骗人只能骗主观判断不能骗客观事实——闭眼用实物探路才能摸到真门。"
+          ]
+        }
+      },
+      {
+        "id": "faction_circle_v2",
+        "name": "平安大厦酒会·高压失控",
+        "weight": 1,
+        "intro": "顶层酒会的香槟塔完好无损,但落地窗映出的城市夜景和窗外真实的街道方向完全相反。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "circle_floor": [
+            "鬼骗人只能骗主观判断不能骗客观事实——闭眼用实物探路才能摸到真门。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_forum",
@@ -1664,7 +2777,33 @@
       "substitute_doll"
     ],
     "hard_extra": [],
-    "ending": "论坛承认了你的代号。"
+    "ending": "论坛承认了你的代号。",
+    "variants": [
+      {
+        "id": "faction_forum_v1",
+        "name": "大海市约架夜",
+        "weight": 2,
+        "intro": "灵异论坛大厅的排行榜刚刚刷新,叶真的名号高悬榜首,地下擂台正等着外来驭鬼者登场。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "forum_archive": [
+            "替死鬼靠受击转移伤害并反震攻击者——收手不攻或用鬼钱买断彩头才是破局之法。"
+          ]
+        }
+      },
+      {
+        "id": "faction_forum_v2",
+        "name": "大海市约架夜·高压失控",
+        "weight": 1,
+        "intro": "灵异论坛大厅的排行榜刚刚刷新,叶真的名号高悬榜首,地下擂台正等着外来驭鬼者登场。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "forum_archive": [
+            "替死鬼靠受击转移伤害并反震攻击者——收手不攻或用鬼钱买断彩头才是破局之法。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_king",
@@ -1739,7 +2878,33 @@
       "satellite_phone"
     ],
     "hard_extra": [],
-    "ending": "方舟计划的一页被撕了下来。"
+    "ending": "方舟计划的一页被撕了下来。",
+    "variants": [
+      {
+        "id": "faction_king_v1",
+        "name": "方舟起航",
+        "weight": 2,
+        "intro": "港口浓雾弥漫,国王组织的远洋巨轮正在收起跳板,舰桥方向隐约传来刺耳的老式电话铃声。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "king_hold": [
+            "鬼来电铃响必死但一次只锁定一人——用卫星手机转接空频或黄金盒封死媒介。"
+          ]
+        }
+      },
+      {
+        "id": "faction_king_v2",
+        "name": "方舟起航·高压失控",
+        "weight": 1,
+        "intro": "港口浓雾弥漫,国王组织的远洋巨轮正在收起跳板,舰桥方向隐约传来刺耳的老式电话铃声。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "king_hold": [
+            "鬼来电铃响必死但一次只锁定一人——用卫星手机转接空频或黄金盒封死媒介。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_japan",
@@ -1814,7 +2979,33 @@
       "gold_box"
     ],
     "hard_extra": [],
-    "ending": "你确认了敲门鬼的来历：一个死在烂尾楼顶的民国人。"
+    "ending": "你确认了敲门鬼的来历：一个死在烂尾楼顶的民国人。",
+    "variants": [
+      {
+        "id": "faction_japan_v1",
+        "name": "神户青黑鬼域",
+        "weight": 2,
+        "intro": "除灵社的封锁线退到了三个街区外,整片町屋沉在熟悉的青黑色鬼域里,敲门声正顺着木门回荡。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "jp_hall": [
+            "敲门鬼在鬼域内距离无效——不回应不开门,或借鬼烛火光封住门口。"
+          ]
+        }
+      },
+      {
+        "id": "faction_japan_v2",
+        "name": "神户青黑鬼域·高压失控",
+        "weight": 1,
+        "intro": "除灵社的封锁线退到了三个街区外,整片町屋沉在熟悉的青黑色鬼域里,敲门声正顺着木门回荡。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "jp_hall": [
+            "敲门鬼在鬼域内距离无效——不回应不开门,或借鬼烛火光封住门口。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_wang_shrine",
@@ -1889,7 +3080,33 @@
       "master_chair"
     ],
     "hard_extra": [],
-    "ending": "王家承认你是「可以进祠堂的外人」。"
+    "ending": "王家承认你是「可以进祠堂的外人」。",
+    "variants": [
+      {
+        "id": "faction_wang_shrine_v1",
+        "name": "祠堂换代",
+        "weight": 2,
+        "intro": "王家祠堂的红烛比往常矮了一截,供桌前的全家福空出了最右侧的位置。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "shrine_altar": [
+            "王家亡魂以全家福验亲——不可乱动牌位,持凭证以客礼告退方能全身而退。"
+          ]
+        }
+      },
+      {
+        "id": "faction_wang_shrine_v2",
+        "name": "祠堂换代·高压失控",
+        "weight": 1,
+        "intro": "王家祠堂的红烛比往常矮了一截,供桌前的全家福空出了最右侧的位置。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "shrine_altar": [
+            "王家亡魂以全家福验亲——不可乱动牌位,持凭证以客礼告退方能全身而退。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_taiping",
@@ -1964,7 +3181,33 @@
       "soul_bottle"
     ],
     "hard_extra": [],
-    "ending": "你在鬼街留下了一个名字，换走了一件东西。"
+    "ending": "你在鬼街留下了一个名字，换走了一件东西。",
+    "variants": [
+      {
+        "id": "faction_taiping_v1",
+        "name": "鬼街开市",
+        "weight": 2,
+        "intro": "子时的太平古镇灯笼全亮,三元纸店与黑心棺材铺门扉大开,街上行人脚跟都不沾地。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "paper_shop": [
+            "路过纸人绝不能对视眼眶也不能清点数目,鬼烛火光可迫使纸扎退让。"
+          ]
+        }
+      },
+      {
+        "id": "faction_taiping_v2",
+        "name": "鬼街开市·高压失控",
+        "weight": 1,
+        "intro": "子时的太平古镇灯笼全亮,三元纸店与黑心棺材铺门扉大开,街上行人脚跟都不沾地。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "paper_shop": [
+            "路过纸人绝不能对视眼眶也不能清点数目,鬼烛火光可迫使纸扎退让。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_republic",
@@ -2039,7 +3282,33 @@
       "soul_incense"
     ],
     "hard_extra": [],
-    "ending": "你带出了民国那一代人失败的证据。"
+    "ending": "你带出了民国那一代人失败的证据。",
+    "variants": [
+      {
+        "id": "faction_republic_v1",
+        "name": "弘法寺封门",
+        "weight": 2,
+        "intro": "古寺后院的民国铁锁锈蚀断裂,地宫石阶上多了一串没有头颅的拉长黑影。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "temple_stairs": [
+            "无头鬼影靠踩中重叠影子夺取躯体——站在顶灯正下方缩影或贴黄纸遮蔽气机。"
+          ]
+        }
+      },
+      {
+        "id": "faction_republic_v2",
+        "name": "弘法寺封门·高压失控",
+        "weight": 1,
+        "intro": "古寺后院的民国铁锁锈蚀断裂,地宫石阶上多了一串没有头颅的拉长黑影。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "temple_stairs": [
+            "无头鬼影靠踩中重叠影子夺取躯体——站在顶灯正下方缩影或贴黄纸遮蔽气机。"
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "faction_seven_elders",
@@ -2151,6 +3420,32 @@
     "hard_extra": [],
     "ending": "",
     "requires_clues": 3,
-    "min_party_actions": 3
+    "min_party_actions": 3,
+    "variants": [
+      {
+        "id": "faction_seven_elders_v1",
+        "name": "七老余响",
+        "weight": 2,
+        "intro": "祠堂牌位厅里飘着淡淡的招魂香灰,药铺、坟场与古宅的气息在此交汇成最后一道试炼。",
+        "pressure_delta": 6,
+        "node_clues": {
+          "herb_shop": [
+            "过坟场必须踏青石不踏坟土;遇木偶牵丝需打乱步伐节奏或以鬼烛灼断丝线。"
+          ]
+        }
+      },
+      {
+        "id": "faction_seven_elders_v2",
+        "name": "七老余响·高压失控",
+        "weight": 1,
+        "intro": "祠堂牌位厅里飘着淡淡的招魂香灰,药铺、坟场与古宅的气息在此交汇成最后一道试炼。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+        "pressure_delta": 11,
+        "node_clues": {
+          "herb_shop": [
+            "过坟场必须踏青石不踏坟土;遇木偶牵丝需打乱步伐节奏或以鬼烛灼断丝线。"
+          ]
+        }
+      }
+    ]
   }
 ]

@@ -215,5 +215,70 @@
   },
   "extraction": {
     "location_ref": "ship_shore"
-  }
+  },
+  "variants": [
+    {
+      "id": "ship_passengers_gone",
+      "name": "空客之航",
+      "weight": 1,
+      "flag": "ship_empty_seats",
+      "intro": "35 个客舱座位整整齐齐,一个「人」都没有。但每个座位上都摆着一套叠好的、还带着体温的衣物。",
+      "pressure_delta": 7,
+      "node_clues": {
+        "ship_cabin": [
+          "35 个空座位各摆一套带体温的衣物——乘客没有离船,是被「收」进了船的一部分。座位数固定,多一个人就多一份风险。"
+        ]
+      }
+    },
+    {
+      "id": "ship_wheel_turning",
+      "name": "自主航行",
+      "weight": 1,
+      "flag": "ship_self_sailing",
+      "intro": "无人掌舵的舵轮自己在缓缓转动,转速精确而规律。航海图上的航线正在延伸向一个不存在于任何海图上的坐标。",
+      "pressure_delta": 10,
+      "node_clues": {
+        "ship_wheel": [
+          "舵轮在无人掌控下规律转动,航线指向海图外的坐标——船的「目的地」不是港口,是它自己定义的终点。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "captain": {
+          "attack_multiplier": 1.25
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "ship_logbook",
+      "title": "航海日志的最后一页",
+      "text": [
+        "舵室角落钉着一本泡胀的航海日志。最后一页的字迹被水泡开,只剩三行能辨认:「靠岸的不是船,是愿望。」「舵认手,手认舵。」最后一行是一串数字——像时间。"
+      ],
+      "options": [
+        {
+          "id": "read_log",
+          "label": "逐字辨认,记下这三行残句",
+          "text": "你把残句抄录下来。对照舵轮与救生艇的位置,「引擎空转间隙」的逃生关窍豁然开朗。",
+          "grant_clue": true,
+          "san_delta": -3
+        },
+        {
+          "id": "tear_time",
+          "label": "撕下那串数字,与怀表对时间",
+          "text": "数字是熄火的倒计时。你对完表——离下一次引擎空转,还剩四分钟。足够冷静的人,能等到救生艇解锁。",
+          "grant_clue": true,
+          "san_delta": 3
+        },
+        {
+          "id": "ignore_log",
+          "label": "合上日志,不沾船上的任何文书",
+          "text": "你的手停在封皮上方又收了回来——这艘船上的每一样「物」都可能是规矩的一部分。不碰,最稳。",
+          "san_delta": -2,
+          "pressure_delta": 4
+        }
+      ]
+    }
+  ]
 }

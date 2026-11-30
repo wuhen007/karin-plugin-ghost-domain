@@ -229,5 +229,31 @@
   },
   "extraction": {
     "location_ref": "back_door"
-  }
+  },
+  "variants": [
+    {
+      "id": "faction_seven_elders_v1",
+      "name": "七老余响",
+      "weight": 2,
+      "intro": "祠堂牌位厅里飘着淡淡的招魂香灰,药铺、坟场与古宅的气息在此交汇成最后一道试炼。",
+      "pressure_delta": 6,
+      "node_clues": {
+        "herb_shop": [
+          "过坟场必须踏青石不踏坟土;遇木偶牵丝需打乱步伐节奏或以鬼烛灼断丝线。"
+        ]
+      }
+    },
+    {
+      "id": "faction_seven_elders_v2",
+      "name": "七老余响·高压失控",
+      "weight": 1,
+      "intro": "祠堂牌位厅里飘着淡淡的招魂香灰,药铺、坟场与古宅的气息在此交汇成最后一道试炼。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+      "pressure_delta": 11,
+      "node_clues": {
+        "herb_shop": [
+          "过坟场必须踏青石不踏坟土;遇木偶牵丝需打乱步伐节奏或以鬼烛灼断丝线。"
+        ]
+      }
+    }
+  ]
 }

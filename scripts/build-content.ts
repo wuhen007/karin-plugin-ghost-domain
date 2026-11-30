@@ -207,6 +207,8 @@ function domainDict(domain: Json): Json {
     extraction: { location_ref: lastNode }
   }
   if (domain.ending) record.ending = { text: domain.ending, title: '第四种存在' }
+  if (Array.isArray(domain.variants) && domain.variants.length) record.variants = domain.variants
+  if (Array.isArray(domain.situations) && domain.situations.length) record.situations = domain.situations
   return record
 }
 
@@ -279,16 +281,34 @@ export function buildContent(options: { write?: boolean; packsRoot?: string } = 
     for (const [, , refs] of domain.encounters ?? []) {
       for (const [ghostId] of refs ?? []) if (!ghostIds.includes(String(ghostId))) ghostIds.push(String(ghostId))
     }
+    for (const ruleId of collectRefs(domainCharacters, domainStories, 'rule_ref').sort()) {
+      const owner = RULE_OWNER.get(ruleId)
+      if (owner && !ghostIds.includes(owner)) ghostIds.push(owner)
+    }
     if (!ghostIds.length) throw new Error(`${domainId} has no encounter ghosts`)
 
     const itemIds: string[] = [...(domain.kit ?? [])].map(String)
     for (const ref of collectRefs(domainCharacters, domainStories, 'item_ref').sort()) {
       if (!itemIds.includes(ref)) itemIds.push(ref)
     }
-
-    for (const ruleId of collectRefs(domainCharacters, domainStories, 'rule_ref').sort()) {
-      const owner = RULE_OWNER.get(ruleId)
-      if (owner && !ghostIds.includes(owner)) ghostIds.push(owner)
+    for (const ghostId of ghostIds) {
+      const ghost = GHOST_BY_ID.get(ghostId)
+      for (const exit of ghost?.puzzle?.exits ?? []) {
+        for (const item of exit.items ?? []) if (!itemIds.includes(String(item))) itemIds.push(String(item))
+      }
+    }
+    for (const variant of domain.variants ?? []) {
+      for (const patch of Object.values(variant.puzzle_overrides ?? {}) as any[]) {
+        for (const exit of patch?.exits ?? []) {
+          for (const item of exit.items ?? []) if (!itemIds.includes(String(item))) itemIds.push(String(item))
+        }
+      }
+    }
+    for (const sit of domain.situations ?? []) {
+      for (const opt of sit.options ?? []) {
+        if (opt.item_cost && !itemIds.includes(String(opt.item_cost))) itemIds.push(String(opt.item_cost))
+        if (opt.item_gain && !itemIds.includes(String(opt.item_gain))) itemIds.push(String(opt.item_gain))
+      }
     }
 
     if (domainId === DEEP_PACK) {

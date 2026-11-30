@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import type { ContentEntry, ValidationIssue } from '../core/models.ts'
+import { allCluesOfGhost, validatePuzzleSpec } from '../engine/puzzle.ts'
 
 const CONTENT_TYPES: Record<string, Record<string, string>> = {
   domains: { chapter: 'int', supported_modes: 'list', party_size: 'dict', mission_kit: 'list', nodes: 'list', goals: 'list', encounters: 'list' },
@@ -17,6 +18,7 @@ const COMMON_FIELDS = ['id', 'schema_version', 'name', 'description']
 const REFERENCE_FIELDS: Record<string, string> = {
   domain_ref: 'domains',
   ghost_ref: 'ghosts',
+  entity_ref: 'ghosts',
   item_ref: 'items',
   character_ref: 'characters',
   story_ref: 'stories'
@@ -188,6 +190,8 @@ export class ContentRegistry {
     })
 
     const nested = this.collectNestedIds(objects)
+    for (const { file, data } of objects.domains ?? []) this.validatePuzzleItemRefs(data, file, ids.items ?? new Set())
+    for (const { file, data } of objects.ghosts ?? []) this.validatePuzzleItemRefs(data.puzzle, file, ids.items ?? new Set(), '$.puzzle')
     this.validateReferences(objects, ids, nested)
     if (this.issues.length !== firstIssue) return
 
@@ -235,7 +239,45 @@ export class ContentRegistry {
       }
     }
 
+    if (contentType === 'ghosts' && 'puzzle' in data && data.puzzle !== null) {
+      for (const err of validatePuzzleSpec(data.puzzle, allCluesOfGhost(data).length)) {
+        this.issue(filePath, '$.puzzle', err)
+      }
+    }
+
     if (contentType === 'domains') {
+      if ('variants' in data && !Array.isArray(data.variants)) {
+        this.issue(filePath, '$.variants', 'expected array')
+      } else if (Array.isArray(data.variants)) {
+        const seenVar = new Set<string>()
+        data.variants.forEach((variant: any, index: number) => {
+          if (!variant || typeof variant !== 'object') {
+            this.issue(filePath, `$.variants[${index}]`, 'expected object')
+            return
+          }
+          if (typeof variant.id !== 'string' || !variant.id) this.issue(filePath, `$.variants[${index}].id`, 'required non-empty string')
+          else if (seenVar.has(variant.id)) this.issue(filePath, `$.variants[${index}].id`, `duplicate variant id ${variant.id}`)
+          else seenVar.add(variant.id)
+          if (typeof variant.intro !== 'string' || !variant.intro) this.issue(filePath, `$.variants[${index}].intro`, 'required non-empty string')
+        })
+      }
+      if ('situations' in data && !Array.isArray(data.situations)) {
+        this.issue(filePath, '$.situations', 'expected array')
+      } else if (Array.isArray(data.situations)) {
+        const seenSit = new Set<string>()
+        data.situations.forEach((sit: any, index: number) => {
+          if (!sit || typeof sit !== 'object') {
+            this.issue(filePath, `$.situations[${index}]`, 'expected object')
+            return
+          }
+          if (typeof sit.id !== 'string' || !sit.id) this.issue(filePath, `$.situations[${index}].id`, 'required non-empty string')
+          else if (seenSit.has(sit.id)) this.issue(filePath, `$.situations[${index}].id`, `duplicate situation id ${sit.id}`)
+          else seenSit.add(sit.id)
+          if (!Array.isArray(sit.options) || sit.options.length < 2) {
+            this.issue(filePath, `$.situations[${index}].options`, 'requires at least 2 options')
+          }
+        })
+      }
       if (Array.isArray(data.supported_modes)) {
         data.supported_modes.forEach((mode: string, index: number) => {
           if (!['solo', 'party'].includes(mode)) this.issue(filePath, `$.supported_modes[${index}]`, "expected 'solo' or 'party'")
@@ -268,6 +310,27 @@ export class ContentRegistry {
         else if (seen.has(item.id)) this.issue(filePath, `$.${field}[${index}].id`, `duplicate id ${item.id}`)
         else seen.add(item.id)
       })
+    }
+  }
+
+  private validatePuzzleItemRefs(value: any, file: string, itemIds: Set<string>, jsonPath = '$'): void {
+    if (!value || typeof value !== 'object') return
+    if (Array.isArray(value)) {
+      value.forEach((item, index) => this.validatePuzzleItemRefs(item, file, itemIds, `${jsonPath}[${index}]`))
+      return
+    }
+    if (Array.isArray(value.items)) {
+      value.items.forEach((item: any, index: number) => this.checkReference(item, `${jsonPath}.items[${index}]`, file, itemIds))
+    }
+    if (Array.isArray(value.options)) {
+      value.options.forEach((option: any, index: number) => {
+        if (option?.item_cost) this.checkReference(option.item_cost, `${jsonPath}.options[${index}].item_cost`, file, itemIds)
+        if (option?.item_gain) this.checkReference(option.item_gain, `${jsonPath}.options[${index}].item_gain`, file, itemIds)
+      })
+    }
+    for (const [key, child] of Object.entries(value)) {
+      if (key === 'items' || key === 'options') continue
+      this.validatePuzzleItemRefs(child, file, itemIds, `${jsonPath}.${key}`)
     }
   }
 

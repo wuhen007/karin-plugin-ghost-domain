@@ -179,5 +179,69 @@
   },
   "extraction": {
     "location_ref": "mall_fire_exit"
-  }
+  },
+  "variants": [
+    {
+      "id": "mall_open_lights",
+      "name": "商场「正常营业」",
+      "weight": 1,
+      "intro": "卷帘门全部升起，扶梯在运转，广播里放着促销广告——深夜的商场营业得理直气壮。所有「正常」都在提醒你：这里已经不是现实。",
+      "flag": "mall_lights_on",
+      "pressure_delta": 5,
+      "node_clues": {
+        "mall_atrium": [
+          "扶梯在无人乘坐的情况下持续运转，方向全部朝上——商场的「客流」只进不出。"
+        ]
+      }
+    },
+    {
+      "id": "mall_blackout",
+      "name": "全楼断电",
+      "weight": 1,
+      "intro": "整座商场陷入黑暗，只有中庭的方向浮着一点微弱的、不属于任何电源的光。假模特的轮廓在黑暗里格外清晰。",
+      "flag": "mall_blackout",
+      "pressure_delta": 8,
+      "node_clues": {
+        "mall_atrium": [
+          "断电后假模特的轮廓反而更清晰——它们自带一层不反光的「亮」。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "head_swapper": {
+          "attack_multiplier": 1.15
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "mall_mannequin_wave",
+      "title": "中庭的鞠躬",
+      "text": [
+        "你们经过中庭时，所有假模特同时停住了原本的姿势。",
+        "然后，它们整齐地、朝你们的方向，微微鞠了一躬。"
+      ],
+      "options": [
+        {
+          "id": "bow_back",
+          "label": "同样鞠躬回礼，维持「对等」",
+          "text": "你回了一躬。假模特们恢复原状，像什么都没发生。礼数对它有用——但你的后背出了汗。",
+          "san_delta": -3
+        },
+        {
+          "id": "ignore",
+          "label": "装作没看见，径直走过去",
+          "text": "你们径直走过。鞠躬的假模特保持着弯腰的姿势，直到你们拐过走廊——身后传来一片木质关节归位的轻响。",
+          "pressure_delta": 6
+        },
+        {
+          "id": "count",
+          "label": "趁鞠躬时清点假模特数量",
+          "text": "鞠躬的模特是十七个。你数完再抬头，第十八个站在了队尾——它穿着你的外套。",
+          "san_delta": -6,
+          "grant_clue": true
+        }
+      ]
+    }
+  ]
 }

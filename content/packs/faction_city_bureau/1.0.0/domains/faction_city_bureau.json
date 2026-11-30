@@ -187,5 +187,31 @@
   "ending": {
     "text": "你在分局档案里给自己补了一页。",
     "title": "第四种存在"
-  }
+  },
+  "variants": [
+    {
+      "id": "faction_city_bureau_v1",
+      "name": "断联夜班",
+      "weight": 2,
+      "intro": "大昌市分局的内线电话全部占线,接线席上只剩半杯没凉透的热水与一份涂改过的简报。",
+      "pressure_delta": 6,
+      "node_clues": {
+        "bureau_archive": [
+          "拘留室里的报纸日期不对——不要阅读任何印着今天日期的停刊旧报。"
+        ]
+      }
+    },
+    {
+      "id": "faction_city_bureau_v2",
+      "name": "断联夜班·高压失控",
+      "weight": 1,
+      "intro": "大昌市分局的内线电话全部占线,接线席上只剩半杯没凉透的热水与一份涂改过的简报。 更糟的是,前一批调查员留下的黄金封条已经裂开了一半。",
+      "pressure_delta": 11,
+      "node_clues": {
+        "bureau_archive": [
+          "拘留室里的报纸日期不对——不要阅读任何印着今天日期的停刊旧报。"
+        ]
+      }
+    }
+  ]
 }

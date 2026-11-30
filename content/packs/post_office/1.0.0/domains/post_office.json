@@ -193,5 +193,70 @@
   },
   "extraction": {
     "location_ref": "post_stairs"
-  }
+  },
+  "variants": [
+    {
+      "id": "post_daytime",
+      "name": "白天的邮局",
+      "weight": 1,
+      "flag": "post_day",
+      "intro": "邮局的卷帘门升起,日光正常地照进大厅。柜台后的「职员」在盖戳,动作一丝不苟——但每一封信的收件地址,都是三天前就死了的人。",
+      "pressure_delta": 5,
+      "node_clues": {
+        "post_lobby": [
+          "白天的邮局业务照常,但每一封信的收件人都已死亡——「白天相对安全」,因为白天只处理死人的信。"
+        ]
+      }
+    },
+    {
+      "id": "post_overtime",
+      "name": "加班夜",
+      "weight": 1,
+      "flag": "post_overtime",
+      "intro": "整栋邮局的灯全灭着,唯独五楼还有一盏亮。挂钟停在 6:13——今天熄灯晚了十三分钟,晚的每一分钟,都是拿人命抵的。",
+      "pressure_delta": 9,
+      "node_clues": {
+        "post_room": [
+          "挂钟停在 6:13,五楼仅剩一盏灯——熄灯每晚十三分钟,五楼就多一间空房。那盏灯下面,「名额」只剩一个。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "post_office": {
+          "attack_multiplier": 1.2
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "post_door_letter",
+      "title": "门缝里的加急件",
+      "text": [
+        "房门下沿的缝隙里,一封新的信正在往里挤。信封上烫着「加急」二字——而它的重量,明显比信纸该有的重。"
+      ],
+      "options": [
+        {
+          "id": "accept",
+          "label": "接下加急件,换取本晚豁免",
+          "text": "你抽出信的瞬间,信封轻了一半——分量是「押金」。加急件附带一行小字:持此信者,今晚免巡。",
+          "san_delta": 5,
+          "grant_clue": true
+        },
+        {
+          "id": "burn",
+          "label": "直接点火烧掉它",
+          "text": "火苗舔上信封的一瞬,整层楼的灯闪了一下。信烧完了,但你听见楼下游荡的脚步,多了一双。",
+          "pressure_delta": 8,
+          "san_delta": -4
+        },
+        {
+          "id": "weigh",
+          "label": "先掂分量,判断里面是什么",
+          "text": "你隔着信封捏了捏——里面不是纸,是一枚牙。收件地址栏的字迹,是活人的。",
+          "san_delta": -5,
+          "grant_clue": true
+        }
+      ]
+    }
+  ]
 }

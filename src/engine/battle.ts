@@ -4,6 +4,7 @@ import type { ContentRegistry } from '../content/registry.ts'
 import { MAX_GHOST_SLOTS, buildUnit, captureProbability, commandRefused } from './ghost-control.ts'
 import { drawFloat } from './randomness.ts'
 import { recoveryCost } from './recovery.ts'
+import { tickPressure } from './pressure.ts'
 import { observe, revealFromCounteraction } from './rules.ts'
 
 export function orderTurnUnits(units: any[]): any[] {
@@ -165,6 +166,8 @@ export class BattleEngine {
       const player = state.players?.[profileId]
       if (player) player.actions_taken = Number(player.actions_taken ?? 0) + 1
     }
+    // 每次有效战斗指令都让鬼域侵蚀压力上升：战斗越拖，全局越危险
+    tickPressure(state, 2, `battle:${state.battle?.encounter_id ?? 'turn'}`)
   }
 
   attack(state: Record<string, any>, actor: Record<string, any>, action: Record<string, any>, power = 1): [boolean, string] {

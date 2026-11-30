@@ -215,5 +215,69 @@
   },
   "extraction": {
     "location_ref": "room_clock"
-  }
+  },
+  "variants": [
+    {
+      "id": "room_time_lag",
+      "name": "慢钟错位",
+      "weight": 1,
+      "flag": "room_slow_clock",
+      "intro": "老旧居民楼的声控灯坏了一半。还没走到三楼,你就听见 301 室里传来缓慢而沉重的挂钟摆动声——屋里的一分钟,抵得上外面的十分钟。",
+      "pressure_delta": 6,
+      "node_clues": {
+        "room_door": [
+          "门缝里漏出的钟声极慢:屋里时间异常,拖延会让媒介连线越缠越死。"
+        ]
+      }
+    },
+    {
+      "id": "room_reverse_invasion",
+      "name": "媒介外溢",
+      "weight": 1,
+      "flag": "room_medium_leak",
+      "intro": "楼道墙壁上贴满了褪色的寻人报纸,每一张都在往下渗着陈年湿气。301 室里的东西已经开始顺着媒介往楼道外探头了。",
+      "pressure_delta": 9,
+      "node_clues": {
+        "room_living": [
+          "茶几上的旧照片背面全被涂黑了——有人曾试图切断这里的诅咒媒介,鬼剪刀是对付连线的唯一利器。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "room_301": {
+          "attack_multiplier": 1.2
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "room_peephole",
+      "title": "猫眼里的倒影",
+      "text": [
+        "站在 301 室门前时,防盗门上的老式玻璃猫眼忽然暗了一下——像是屋里有什么人正贴着门板往外看你。"
+      ],
+      "options": [
+        {
+          "id": "cover_peephole",
+          "label": "撕一角胶布糊住猫眼,隔断视线媒介",
+          "text": "猫眼被封死的瞬间,门板内侧传来指甲轻轻刮过铁皮的一声响,随即退回了客厅深处。",
+          "san_delta": 3,
+          "grant_clue": true
+        },
+        {
+          "id": "peek_in",
+          "label": "凑上去从猫眼往屋里看一眼",
+          "text": "猫眼里没有客厅,只有一只布满血丝的眼睛与你隔着半寸玻璃紧贴在一起。你猛地后仰,冷汗浸透后背。",
+          "san_delta": -7,
+          "grant_clue": true
+        },
+        {
+          "id": "step_aside",
+          "label": "侧身站到门框死角,避开正门朝向",
+          "text": "你让开正门正面。猫眼里的阴影停了几秒,没有追出来,但楼道里的阴冷重了一分。",
+          "pressure_delta": 5
+        }
+      ]
+    }
+  ]
 }

@@ -240,5 +240,68 @@
   },
   "extraction": {
     "location_ref": "village_exit"
-  }
+  },
+  "variants": [
+    {
+      "id": "village_wake",
+      "name": "「全村都醒着」",
+      "weight": 1,
+      "intro": "入夜的黄岗村家家亮灯、炊烟不断。可你数了两遍——每一户的窗后，站的都是同一张脸。",
+      "flag": "village_synchronized",
+      "pressure_delta": 6,
+      "node_clues": {
+        "village_road": [
+          "家家亮灯，但每一户窗后都是同一张脸——村子的「人」被统一成了一个人。"
+        ]
+      }
+    },
+    {
+      "id": "village_empty",
+      "name": "空村",
+      "weight": 1,
+      "intro": "黄岗村空了。桌上的饭菜还温着，灶里的柴还燃着，人全都不见了。只有村中心的「和」字黄纸，比记忆里又新了一层。",
+      "flag": "village_empty",
+      "pressure_delta": 10,
+      "node_clues": {
+        "village_house": [
+          "饭是温的，人是空的——整个村子刚刚被「点名」过，被点走的人不会留下挣扎的痕迹。"
+        ]
+      },
+      "enemy_behavior_overrides": {
+        "sick_ghost": {
+          "attack_multiplier": 1.2
+        }
+      }
+    }
+  ],
+  "situations": [
+    {
+      "id": "village_dinner",
+      "title": "被摆好的晚饭",
+      "text": [
+        "老屋的桌上摆着四副碗筷，饭菜冒着热气——数量和你们一行人分毫不差。"
+      ],
+      "options": [
+        {
+          "id": "sit",
+          "label": "入座吃完这顿饭，做足「客人」的样子",
+          "text": "你们安静地吃完。碗筷收进灶房的一瞬，里间的咳嗽声轻了半分——礼数周全的客人，暂时不被点名。",
+          "san_delta": 4
+        },
+        {
+          "id": "leave_table",
+          "label": "一筷子不动，退出老屋",
+          "text": "你们退出老屋。身后的碗筷声很轻，但确实响了一声——像有谁替你们把椅子推了回去。",
+          "pressure_delta": 6
+        },
+        {
+          "id": "inspect_bowls",
+          "label": "检查碗底，找主家的记号",
+          "text": "四只碗底各刻一个字，连起来是一句：「人齐则和，人散则起」。",
+          "san_delta": -4,
+          "grant_clue": true
+        }
+      ]
+    }
+  ]
 }

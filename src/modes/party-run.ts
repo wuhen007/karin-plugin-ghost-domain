@@ -9,6 +9,25 @@ import { consume as consumeAction } from '../engine/daily.ts'
 import { buildPartyRunState, completeExplorationAction, currentExplorer, eligibleSettlementProfiles } from '../engine/party.ts'
 import type { RunProfile } from '../engine/ghost-control.ts'
 import { applyDialogueChoice, dialogueView, missingObjectives, triggerLocationEvents } from '../engine/story.ts'
+import {
+  grantGhostClue,
+  puzzleButtons,
+  renderPuzzle,
+  resolvePuzzleChoice,
+  startPuzzleEncounter
+} from '../engine/puzzle.ts'
+import {
+  effectivePuzzleSpec,
+  maybeStartSituation,
+  nodeCluesForRun,
+  renderSituation,
+  resolveSituationChoice,
+  rollDomainVariant,
+  variantBehaviorOverrides,
+  variantIntroBanner
+} from '../engine/variant.ts'
+import { applyPressureCollapse, initPressure, isPressureOver, pressureBar, pressureLine, tickPressure } from '../engine/pressure.ts'
+import { stateReactionLine } from '../engine/voice.ts'
 import type { GameRepository } from '../storage/repository.ts'
 
 export class PartyRunService {
@@ -117,11 +136,19 @@ export class PartyRunService {
       let state: Record<string, any>
       try {
         state = buildPartyRunState(profiles, domain.data, this.registry, run.leader_profile_id, run.state?.selected_ghosts ?? {}, difficulty)
+        initPressure(state)
+        rollDomainVariant(domain.data, state)
       } catch (error) {
         return { ok: false, message: `团队副本无法启动：${error instanceof Error ? error.message : error}` }
       }
       this.repository.saveRunStateIn(db, run.run_id, run.version, state, 'active')
-      return { ok: true, message: '队员名单已锁定，团队副本启动。共享地点与敌鬼状态，个人 HP、SAN、补给和驭鬼归各自队员。' }
+      const banner = variantIntroBanner(state)
+      const intro = [
+        '队员名单已锁定，团队副本启动。共享地点、现场线索与敌鬼状态，个人 HP、SAN、补给和驭鬼归各自队员。',
+        banner,
+        pressureBar(state)
+      ].filter(Boolean).join('\n')
+      return { ok: true, message: intro }
     })
   }
 
@@ -149,19 +176,22 @@ export class PartyRunService {
     if (!run.members.some((member: any) => member.profile_id === profile.profile_id)) return { ok: false, message: '你不是当前团队副本的有效成员。' }
 
     const state = run.state
-    const campaignPayload = { ...profile.payload }
-    const owned = (state.ghost_units ?? []).filter((unit: any) => unit.side === 'friendly' && unit.owner_profile_id === profile.profile_id && !unit.rebelled)
-    const allDeadlocked = owned.length > 0 && owned.every((unit: any) => unit.deadlocked)
-    const [allowed, dailyMessage] = consumeAction(campaignPayload, owned.length, allDeadlocked)
-    if (!allowed) return { ok: false, message: dailyMessage }
-    this.repository.saveProfilePayloadIn(db, profile.profile_id, campaignPayload)
+    const action = { ...(payload.action ?? {}) }
+    const kind = action.type
+    const isFreeSituation = state.phase === 'situation' && kind === 'choice_card'
+    if (!isFreeSituation) {
+      const campaignPayload = { ...profile.payload }
+      const owned = (state.ghost_units ?? []).filter((unit: any) => unit.side === 'friendly' && unit.owner_profile_id === profile.profile_id && !unit.rebelled)
+      const allDeadlocked = owned.length > 0 && owned.every((unit: any) => unit.deadlocked)
+      const [allowed, dailyMessage] = consumeAction(campaignPayload, owned.length, allDeadlocked)
+      if (!allowed) return { ok: false, message: dailyMessage }
+      this.repository.saveProfilePayloadIn(db, profile.profile_id, campaignPayload)
+    }
 
     const player = state.players?.[profile.profile_id]
     if (!player) return { ok: false, message: '你的个人战斗状态不在当前团队 Run 中。' }
     if (player.alive === false || Number(player.hp ?? 0) <= 0) return { ok: false, message: '你已死亡，不能继续操作；队伍中的其他成员仍可继续。' }
 
-    const action = { ...(payload.action ?? {}) }
-    const kind = action.type
     const captainId = this.captainId(state, run)
     let terminal: string | null = null
     let ok = false
@@ -173,6 +203,8 @@ export class PartyRunService {
         if (!ok) return { ok: false, message }
         if (state.phase === 'dead') terminal = 'defeat'
         else if (state.phase === 'retreated') terminal = 'retreated'
+      } else if (state.phase === 'puzzle') {
+        return { ok: false, message: '已陷入灵异规律遭遇，无法直接撤退——请由当前探索者发送 `/鬼域 抉择 <序号>` 破局。' }
       } else {
         if (profile.profile_id !== captainId) return { ok: false, message: '只有队长（或队长失能后的接任者）可以发起团队撤退。' }
         state.phase = 'retreated'
@@ -197,6 +229,44 @@ export class PartyRunService {
       message = '团队成功撤离，正在按队员资格结算个人成果。'
       terminal = 'completed'
       ok = true
+    } else if (state.phase === 'situation') {
+      if (currentExplorer(state) !== profile.profile_id) {
+        return { ok: false, message: `当前突发异象由发起探索的 ${this.memberName(state, currentExplorer(state))} 抉择。` }
+      }
+      if (kind !== 'choice_card') {
+        return { ok: false, message: '请发送 `/鬼域 抉择 <序号>` 处理当前突发异象。' }
+      }
+      ;[ok, message] = resolveSituationChoice(
+        state,
+        profile.profile_id,
+        String(action.choice ?? ''),
+        () => grantGhostClue(this.primaryDomainGhost(run, state), state),
+        id => this.itemName(run.pack_id, run.pack_version, id)
+      )
+      if (!ok) return { ok: false, message }
+      if (player.alive === false) {
+        player.actions_taken = Number(player.actions_taken ?? 0) + 1
+        this.repository.saveRunStateIn(db, run.run_id, run.version, state)
+        return { ok: true, message: `${message}\n\n💀 你已因伤势死亡；队伍仍可继续任务。` }
+      }
+      completeExplorationAction(state, profile.profile_id)
+    } else if (state.phase === 'puzzle') {
+      if (currentExplorer(state) !== profile.profile_id) {
+        return { ok: false, message: `当前灵异遭遇由 ${this.memberName(state, currentExplorer(state))} 做出抉择（其他队员可提供推理建议）。` }
+      }
+      if (kind === 'choice_card') {
+        ;[ok, message, terminal] = this.handlePuzzleChoice(state, run, profile.profile_id, String(action.choice ?? ''))
+      } else if (['attack', 'skill', 'observe', 'capture', 'guard', 'skip', 'escort_retreat'].includes(kind)) {
+        ;[ok, message, terminal] = this.handlePuzzleChoice(state, run, profile.profile_id, '强攻')
+      } else {
+        return { ok: false, message: '请由当前探索者发送 `/鬼域 抉择 <序号>` 或 `/鬼域 抉择 强攻`。' }
+      }
+      if (!ok) return { ok: false, message }
+      if (state.phase === 'explore' || state.phase === 'extraction') {
+        completeExplorationAction(state, profile.profile_id)
+      } else {
+        player.actions_taken = Number(player.actions_taken ?? 0) + 1
+      }
     } else if (state.phase === 'battle') {
       ;[ok, message, terminal] = this.engine.act(state, profile.profile_id, action)
       if (!ok) return { ok: false, message }
@@ -212,7 +282,17 @@ export class PartyRunService {
         ;[ok, message] = applyDialogueChoice(character.data, state, profile.profile_id, String(action.choice_id ?? ''))
       } else return { ok: false, message: '探索阶段可以前进、调查当前地点或选择对话。' }
       if (!ok) return { ok: false, message }
-      completeExplorationAction(state, profile.profile_id)
+      // 若前进触发了需本人当场抉择的 puzzle 或 situation，暂缓轮换，待其抉择后再轮换
+      if (state.phase === 'explore' || state.phase === 'extraction') {
+        completeExplorationAction(state, profile.profile_id)
+      } else {
+        player.actions_taken = Number(player.actions_taken ?? 0) + 1
+      }
+    }
+
+    if (state.phase !== 'dead' && state.phase !== 'extracted' && state.phase !== 'retreated' && isPressureOver(state)) {
+      message = `${message}\n\n${applyPressureCollapse(state)}`
+      terminal = 'defeat'
     }
 
     if (terminal) this.settle(db, run, state, terminal)
@@ -247,16 +327,26 @@ export class PartyRunService {
     state.route.node_index = next
     const node = nodes[next]
     state.shared.environment = { ...(node.environment ?? {}) }
+    tickPressure(state, 3, `forward:${node.id}`)
     const story = triggerLocationEvents(this.stories(run), state, explorerId, node.id).join('\n')
     const encounters = [...(domain.data.encounters ?? []), ...extraEncountersForDifficulty(domain.data, state.difficulty ?? 'normal')]
     for (const encounter of encounters) {
       if (encounter.location_ref !== node.id) continue
-      const refs = encounterRefsForDifficulty(domain.data, encounter, state.difficulty ?? 'normal', 'party')
+      const refs = this.withVariantRefs(domain.data, state, encounterRefsForDifficulty(domain.data, encounter, state.difficulty ?? 'normal', 'party'))
+      const primary = this.registry.get('ghosts', String(refs[0]?.ghost_ref ?? ''), run.pack_id, run.pack_version)
+      const puzzleSpec = effectivePuzzleSpec(domain.data, encounter, primary?.data ?? null, state)
+      if (puzzleSpec) {
+        startPuzzleEncounter(state, encounter, refs, primary?.data ?? null, puzzleSpec, explorerId)
+        return [true, [story, `队伍抵达【${node.name ?? node.id}】，共享灵异遭遇爆发！由 ${this.memberName(state, explorerId)} 做出规律抉择：`].filter(Boolean).join('\n')]
+      }
       return [true, [story, `队伍抵达【${node.name ?? node.id}】，共享遭遇开始！`, this.engine.startEncounter(state, encounter.id, refs)].filter(Boolean).join('\n')]
     }
     if (next === nodes.length - 1) {
       state.phase = 'extraction'
       return [true, [story, `队伍抵达【${node.name ?? node.id}】，队长可发起 \`/鬼域 撤离\`。`].filter(Boolean).join('\n')]
+    }
+    if (maybeStartSituation(domain.data, node.id, state, explorerId)) {
+      return [true, [story, `队伍前进到【${node.name ?? node.id}】，现场出现突发异样——`].filter(Boolean).join('\n')]
     }
     return [true, [story, `队伍前进到【${node.name ?? node.id}】。地点线索由全队共享。`].filter(Boolean).join('\n')]
   }
@@ -267,16 +357,24 @@ export class PartyRunService {
     const nodes: any[] = domain.data.nodes ?? []
     const node = nodes[Number(state.route.node_index ?? 0)]
     if (!node) return [false, '当前地点不存在。']
-    const clues: string[] = node.clues ?? []
+    const clues: string[] = nodeCluesForRun(domain.data, node, state)
     state.shared.exploration_evidence ??= {}
     const evidence = (state.shared.exploration_evidence[node.id] ??= { clue_index: 0 })
     const cursor = Number(evidence.clue_index ?? 0)
-    if (cursor >= clues.length) return [false, '这个地点暂时没有新的线索。']
-    const clue = clues[cursor]
-    evidence.clue_index = cursor + 1
-    state.shared.counters ??= {}
-    state.shared.counters.clues_found = Number(state.shared.counters.clues_found ?? 0) + 1
-    return [true, `调查【${node.name ?? node.id}】：${clue}（线索与队伍共享）。`]
+    const parts: string[] = [`调查【${node.name ?? node.id}】`]
+    if (cursor < clues.length) {
+      const clue = clues[cursor]!
+      evidence.clue_index = cursor + 1
+      ;(state.shared.clues_found ??= []).push({ node_id: node.id, text: clue })
+      state.shared.counters ??= {}
+      state.shared.counters.clues_found = Number(state.shared.counters.clues_found ?? 0) + 1
+      parts.push(clue)
+    }
+    const ghost = this.primaryDomainGhost({ domain_id: state.domain_id, pack_id: state.pack_id, pack_version: state.pack_version }, state)
+    const ghostClue = ghost ? grantGhostClue(ghost, state) : null
+    if (ghostClue) parts.push(ghostClue)
+    if (parts.length === 1) return [false, '这个地点暂时没有新的线索。']
+    return [true, `${parts.join('：')}（线索与队伍共享）。`]
   }
 
   private stories(run: Record<string, any>): any[] {
@@ -317,6 +415,24 @@ export class PartyRunService {
     const state = run.state
     if (state.phase === 'extraction') return response(message + '\n已到达出口，请队长确认团队撤离。', [{ label: '团队安全撤离', command: '/鬼域 撤离' }])
     if (state.phase === 'battle') return this.battleResponse(run, state, message)
+    if (state.phase === 'puzzle') {
+      const explorerId = currentExplorer(state) ?? run.leader_profile_id
+      const ghost = this.registry.get('ghosts', String(state.puzzle?.entity_ref ?? ''), run.pack_id, run.pack_version)
+      return response(
+        `${message}\n\n${renderPuzzle(state, explorerId, ghost?.data ?? null, id => this.itemName(run.pack_id, run.pack_version, id))}\n（当前由探索者 ${this.memberName(state, explorerId)} 提交抉择）`,
+        puzzleButtons(state)
+      )
+    }
+    if (state.phase === 'situation') {
+      const explorerId = currentExplorer(state) ?? run.leader_profile_id
+      return response(
+        `${message}\n\n${renderSituation(state, id => this.itemName(run.pack_id, run.pack_version, id))}\n（当前由探索者 ${this.memberName(state, explorerId)} 提交抉择）`,
+        (state.situation?.options ?? []).slice(0, 5).map((opt: any, idx: number) => ({
+          label: `${idx + 1}. ${String(opt.label).slice(0, 10)}`,
+          command: `/鬼域 抉择 ${idx + 1}`
+        }))
+      )
+    }
     if (state.phase !== 'explore') return response(message)
     const profileId = currentExplorer(state)
     if (!profileId) return response(message + '\n没有存活队员可以继续探索。')
@@ -325,10 +441,70 @@ export class PartyRunService {
     const index = Number(state.route?.node_index ?? 0)
     const location = nodes[index]?.name ?? '未知地点'
     const player = state.players[profileId]
+    const reaction = stateReactionLine(state, profileId)
+    const atmosphere = pressureLine(state)
+    const flavor = [reaction, atmosphere, pressureBar(state)].filter(Boolean).join('\n')
     return response(
-      `${message}\n当前地点：${location}\n轮到 ${this.memberName(state, profileId)} 探索。（HP ${player.hp}/${player.max_hp}，SAN ${player.san}/${player.max_san}；线索全队共享。）`,
+      `${message}${flavor ? `\n${flavor}` : ''}\n当前地点：${location}\n轮到 ${this.memberName(state, profileId)} 探索。（HP ${player.hp}/${player.max_hp}，SAN ${player.san}/${player.max_san}；线索全队共享。）`,
       [{ label: '继续前进', command: '/鬼域 前进' }, { label: '调查地点', command: '/鬼域 调查' }]
     )
+  }
+
+  private handlePuzzleChoice(
+    state: Record<string, any>,
+    run: Record<string, any>,
+    profileId: string,
+    choice: string
+  ): [boolean, string, string | null] {
+    const ghost = this.registry.get('ghosts', String(state.puzzle?.entity_ref ?? ''), run.pack_id, run.pack_version)
+    const nodes: any[] = this.registry.get('domains', run.domain_id, run.pack_id, run.pack_version)?.data.nodes ?? []
+    const isFinalNode = Number(state.route.node_index ?? 0) === nodes.length - 1
+    const result = resolvePuzzleChoice(
+      state,
+      profileId,
+      choice,
+      ghost?.data ?? null,
+      isFinalNode,
+      id => this.itemName(run.pack_id, run.pack_version, id)
+    )
+    if (result.fight) {
+      const puzzle = state.puzzle
+      state.puzzle = null
+      state.phase = 'explore'
+      const domain = this.registry.get('domains', run.domain_id, run.pack_id, run.pack_version)
+      const encounters = domain ? [...(domain.data.encounters ?? []), ...extraEncountersForDifficulty(domain.data, state.difficulty ?? 'normal')] : []
+      const encounter = encounters.find((item: any) => item.id === puzzle?.encounter_id) ?? encounters.find((item: any) => item.location_ref === this.currentLocation(state))
+      if (!encounter) return [false, '找不到该遭遇的战斗配置。', null]
+      const refs = this.withVariantRefs(domain!.data, state, encounterRefsForDifficulty(domain!.data, encounter, state.difficulty ?? 'normal', 'party'))
+      return [true, `${this.memberName(state, profileId)} 选择带领全队正面强攻！\n${this.engine.startEncounter(state, encounter.id, refs)}`, null]
+    }
+    const terminal = result.terminal === 'dead' ? 'defeat' : null
+    return [result.ok, result.message, terminal]
+  }
+
+  private primaryDomainGhost(run: Record<string, any>, state: Record<string, any>): Record<string, any> | null {
+    const domain = this.registry.get('domains', String(run.domain_id ?? ''), String(run.pack_id ?? ''), String(run.pack_version ?? ''))
+    if (!domain) return null
+    const resolved: string[] = state?.shared?.resolved_encounters ?? []
+    for (const encounter of domain.data.encounters ?? []) {
+      if (resolved.includes(String(encounter.id))) continue
+      const ghost = this.registry.get('ghosts', String(encounter.enemy_refs?.[0]?.ghost_ref ?? ''), run.pack_id, run.pack_version)
+      if (ghost && ghost.data.puzzle) return ghost.data
+    }
+    return null
+  }
+
+  private withVariantRefs(domain: Record<string, any>, state: Record<string, any>, refs: any[]): any[] {
+    return refs.map(ref => {
+      const override = variantBehaviorOverrides(domain, String(ref.ghost_ref ?? ''), state)
+      if (!Object.keys(override).length) return ref
+      return { ...ref, behavior_overrides: { ...(ref.behavior_overrides ?? {}), ...override } }
+    })
+  }
+
+  private itemName(packId: string, version: string, itemId: string): string {
+    const entry = this.registry.get('items', itemId, packId, version)
+    return String(entry?.data.name ?? itemId)
   }
 
   statusResponse(identity: Identity): GameResponse {
