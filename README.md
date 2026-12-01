@@ -95,14 +95,52 @@ src/
 ├── apps/ghost.ts        # /鬼域 入口（唯一依赖 node-karin 的文件）
 ├── core/                # identity / platform / router / render / config / game
 ├── content/registry.ts  # 内容包加载与校验
-├── engine/              # battle / story / rules / campaign / progression
-│                        # recovery / daily / ghost-control / party / randomness
+├── engine/              # battle / puzzle / variant / pressure / voice
+│                        # story / rules / campaign / progression / recovery / daily
+│                        # ghost-control / party / randomness
 ├── modes/               # solo-run / party-run
 ├── handlers/commands.ts # 玩家指令 + 管理指令
 └── storage/repository.ts# SQLite 存档（node:sqlite，零原生依赖）
 content/canon/           # 正典数据（唯一事实源）
 content/packs/           # 全量章节包（随仓库提交，可由 content:build 重建）
 scripts/                 # 内容构建 / 清单导出
+```
+
+## 架构与玩法流程
+
+入口与运行时按职责拆分：
+
+- `src/apps/ghost.ts` 是唯一 Karin 适配入口；它把收到的消息映射成统一身份，交给 `src/core/router.ts` 与 `src/handlers/commands.ts`，再将回复渲染成文本/按钮。
+- `src/content/registry.ts` 按副本包固定版本加载数据，校验实体引用、谜题规格与谜题/异象所需道具；Run 创建后固定 `pack_id` 和版本，不受后续内容重载影响。
+- `src/modes/solo-run.ts`、`src/modes/party-run.ts` 编排单人/团队流程；团队共享地点、线索和遭遇，轮到的探索者负责当前遭遇抉择。
+- `src/engine/puzzle.ts` 结算陷阱、中性规避、生路和强攻；`src/engine/variant.ts` 抽取本局实况、合并谜题覆写并处理异象卡；`src/engine/pressure.ts` 管理鬼域压力，`src/engine/voice.ts` 提供确定性状态/环境文案。
+- `src/storage/repository.ts` 负责 SQLite Run、成员、幂等动作及档案事务；结算仍通过既有 campaign/progression 逻辑执行。
+
+典型遭遇流程：
+
+1. 开局时按权重抽取一个副本变体，将简介、压力增量、地点线索、敌方行为/谜题覆写固定进本局状态。
+2. 调查地点会逐条取得地点线索，并推进当前主位厉鬼的专属规律线索；线索按实体归属计数，不会跨鬼借用。
+3. 前进进入谜题遭遇后，玩家可选择陷阱（确定性死亡）、生路（验证该鬼线索与所需道具）、中性规避（增加压力并退回前一地点，可调查后再次进入），或强攻回到回合制战斗。
+4. 未进入遭遇的地点可能触发一张突发异象卡；选择可消耗/获得道具、改变 SAN/HP/压力或给予线索。单人中致命 HP 代价会结束本局；团队中只标记该成员死亡，队伍仍可继续。
+5. 世界压力达到 100 会触发鬼域失控；完成目标后撤离才会按原结算规则解锁章节并保存捕获。
+
+## 内容数据契约
+
+`content/canon/` 是玩法数据唯一事实源，`content/packs/` 是打包生成物。变体与情境卡的结构为：
+
+- `variants[]` 是平铺的加权记录：`id`、`name`、`weight`、`intro`、可选 `flag`、`pressure_delta`、`node_clues`、`enemy_behavior_overrides`、`puzzle_overrides`。
+- `puzzle_overrides` 以鬼 ID 为键，只覆写当前谜题中的 `text`、`traps`、`neutral` 或 `exits`；未提供的字段沿用该鬼的基础谜题。
+- `situations[]` 包含 `id`、`title`、`text[]` 和 `options[]`；选项可设置 `san_delta`、`hp_delta`、`pressure_delta`、`grant_clue`、`item_cost`、`item_gain`。没有 `location_ref` / `node_ref` 的卡按其在内容中的顺序，在首个没有遭遇阻挡的可探索地点触发。
+- 谜题选项分为 `traps[]`、`neutral[]`、`exits[]`。每条生路的 `need_clues` 按目标鬼的专属线索校验，`items[]` 中的道具须存在于该章节包。
+
+修改正典或引擎后运行：
+
+```bash
+npm run content:build     # 重新生成章节包
+npm run content:check     # 确认章节包与正典一致
+npm run typecheck         # TypeScript 检查
+npm test                  # 插件入口与玩法回归测试
+npm run build             # 生产构建
 ```
 
 ## 已知限制
